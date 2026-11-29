@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<!-- Αυτογνωσία — έκδοση 29-11-2026 — Christos S Magides -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Αυτογνωσία — Innerlife</title>
+<meta name="description" content="Κουίζ Αυτογνωσίας: διάλεξε τι σε απασχολεί και πάρε μια ζεστή, προσωπική απάντηση — από το Innerlife.">
+<meta property="og:title" content="Αυτογνωσία — Innerlife">
+<meta property="og:description" content="Κουίζ Αυτογνωσίας: διάλεξε τι σε απασχολεί και πάρε μια ζεστή, προσωπική απάντηση — από το Innerlife.">
+<meta property="og:image" content="icon-512.png">
+<meta name="theme-color" content="#0a0820">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="favicon-96x96.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Αυτογνωσία">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#04080f;color:#fffbe0;font-family:Georgia,'Times New Roman',serif;-webkit-text-size-adjust:100%}
+#bg{position:fixed;inset:0;z-index:0;background:#04080f url('fonto.jpg') center/cover no-repeat}
+#bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,8,20,.55),rgba(4,8,20,.72))}
+#app{position:relative;z-index:1;display:flex;flex-direction:column;height:100%;height:100dvh}
+header{flex-shrink:0;text-align:center;padding:max(14px,env(safe-area-inset-top)) 14px 10px;background:rgba(10,8,32,.93);border-bottom:1px solid rgba(212,175,55,.3)}
+h1{margin:0;font-size:26px;color:#f0d060;letter-spacing:.12em;text-shadow:0 0 14px rgba(240,208,80,.7);font-weight:bold}
+.sub{font-size:17px;color:#f3e6b8;margin-top:6px;line-height:1.4}
+.toprow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pill{background:rgba(212,175,55,.15);border:1px solid rgba(212,175,55,.6);color:#f0d060;font-size:16px;padding:8px 16px;border-radius:22px;cursor:pointer;font-family:inherit}
+.pill:active{transform:scale(.97)}
+select.pill{appearance:auto;-webkit-appearance:menulist;padding:7px 10px}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 20px}
+.wrap{max-width:620px;margin:0 auto}
+.item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:13px 14px;margin-bottom:8px;cursor:pointer;font-family:inherit;color:#fffbe0}
+.item:active{background:rgba(212,175,55,.2)}
+.item .n{font-size:15px;color:#f0d060;font-weight:bold;min-width:32px;text-align:right;flex-shrink:0;text-shadow:0 0 6px rgba(240,200,60,.8)}
+.item .e{font-size:20px;min-width:24px;text-align:center;flex-shrink:0}
+.item .t{font-size:18px;line-height:1.4;flex:1}
+.item.today{background:rgba(212,175,55,.25);border-color:rgba(240,208,80,.9)}
+.badge{font-size:13px;color:#a8f0a8;background:rgba(80,180,80,.2);border:1px solid rgba(80,180,80,.5);border-radius:10px;padding:1px 7px;margin-left:6px;white-space:nowrap}
+.month{text-align:center;font-size:21px;font-weight:bold;color:#f0d060;margin:20px 0 10px;letter-spacing:.08em;text-shadow:0 0 12px rgba(240,200,60,.8)}
+.card{background:rgba(4,8,20,.8);border:1px solid rgba(212,175,55,.45);border-radius:14px;padding:20px 18px;text-align:center}
+.card .txt{font-size:19px;line-height:1.75;color:#f5ecd0;text-align:left}
+.card .txt strong{color:#f0d060}
+.card .q{font-size:20px;color:#fff8d0;font-weight:bold;margin-bottom:14px;line-height:1.4}
+.big{font-size:54px;color:#f0d060;text-shadow:0 0 16px rgba(240,200,60,.85);line-height:1}
+.ttl{font-size:24px;color:#fff8d0;font-weight:bold;margin:10px 0 14px}
+.quote{font-style:italic;color:#e8c860;font-size:17px;border-top:1px solid rgba(212,175,55,.3);padding-top:12px;margin-top:16px}
+.btn{display:block;width:100%;margin:12px 0 0;background:rgba(212,175,55,.22);border:1px solid #d4af37;color:#ffe9a0;font-size:18px;padding:14px 16px;border-radius:12px;cursor:pointer;font-family:inherit;text-decoration:none;text-align:center;line-height:1.35}
+.btn.gate{background:linear-gradient(180deg,rgba(240,208,80,.35),rgba(212,175,55,.18));font-weight:bold}
+.btn.soft{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.3);color:#f3e6b8}
+.row2{display:flex;gap:10px}.row2 .btn{flex:1}
+footer{flex-shrink:0;text-align:center;padding:8px 10px max(8px,env(safe-area-inset-bottom));background:rgba(10,8,32,.93);border-top:1px solid rgba(212,175,55,.2);font-size:15px}
+footer a{color:#f0d060;text-decoration:none;margin:0 8px;display:inline-block;padding:4px 0}
+.sig{font-size:11px;opacity:.6;color:#e8cf7a;margin-top:4px}
+.sig a{font-size:11px;margin:0;color:#e8cf7a;text-decoration:underline}
+html body #ypografi-csm{position:fixed!important;right:6px!important;top:max(3px,env(safe-area-inset-top))!important;left:auto!important;bottom:auto!important;width:auto!important;margin:0!important;padding:0!important;background:none!important;border:0!important;z-index:2147483000!important;pointer-events:none!important;opacity:.6!important;line-height:1!important}
+html body #ypografi-csm .yp-l,html body #ypografi-csm .yp-o,html body #ypografi-csm a{display:none!important}
+html body #ypografi-csm .yp-c{display:block!important;margin:0!important;font-size:9px!important;text-shadow:0 0 3px #000!important;color:#e8cf7a!important;font-family:Georgia,serif!important}
+@media (min-width:700px){h1{font-size:30px}.item .t{font-size:19px}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="app">
+  <header>
+    <h1>✦ ΑΥΤΟΓΝΩΣΙΑ</h1>
+    <div class="sub" id="sub">Ποια είναι η μεγαλύτερη πρόκλησή σου αυτή τη στιγμή;</div>
+    <div class="toprow"><button class="pill" onclick="showList(false)">☰ Λίστα</button><button class="pill" onclick="randomQ()">🎲 Μία για μένα</button><select id="lang" class="pill notranslate" aria-label="Language"></select></div>
+  </header>
+  <main id="main"><div class="wrap" id="view"></div></main>
+  <footer>
+    <a href="https://aftoexelixi-4all.pages.dev/">🌱 Αυτοεξέλιξη 365 ημερών</a><a href="https://innerlife1111.pages.dev/">✦ Innerlife</a>
+    <div class="sig notranslate">Δημιουργία · Created by <b>Christos S Magides</b> · <a href="#" data-grapse-mou>✏️ Γράψε μου</a></div>
+  </footer>
+</div>
+<script>
+var APP_NAME='Αυτογνωσία';
+const QUIZ_QUESTIONS = [
+  { text:'Νιώθω άγχος και υπερφόρτωση στην καθημερινότητα', dest:'photos-daily',   label:'Υγεία & Καθημερινότητα',    color:'#80f098', emoji:'♥' },
+  { text:'Δυσκολεύομαι στις σχέσεις μου με άλλους ανθρώπους', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις',       color:'#ff8099', emoji:'♡' },
+  { text:'Ψάχνω νόημα, σκοπό και απαντήσεις στα μεγάλα ερωτήματα', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'Ψ' },
+  { text:'Θέλω να βελτιώσω την υγεία μου — σώμα και πνεύμα', dest:'photos-daily',  label:'Υγεία & Καθημερινότητα',          color:'#80f098', emoji:'🌿' },
+  { text:'Αναζητώ γαλήνη, ειρήνη και εσωτερική ηρεμία', dest:'mystery-relations',  label:'Γαλήνη & Σχέσεις',             color:'#ff8099', emoji:'●' },
+  { text:'Θέλω να κατανοήσω τον κόσμο μέσα από επιστήμη', dest:'wisdom2-science',  label:'Ελπίδα & Επιστήμη',         color:'#ffb060', emoji:'⚛' },
+  { text:'Ψάχνω πίστη, ελπίδα και πνευματική δύναμη', dest:'wisdom2-science',  label:'Ελπίδα & Επιστήμη',              color:'#ffb060', emoji:'☀' },
+  { text:'Θέλω σοφία και φιλοσοφία για να ζω καλύτερα', dest:'wisdom-philosophy',   label:'Γνώση & Φιλοσοφία',                 color:'#ffe060', emoji:'✦' },
+  { text:'Νιώθω ότι χάνω τον εαυτό μου στις σχέσεις μου', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Δυσκολεύομαι να αποφασίσω τι θέλω στη ζωή μου', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Θέλω να καταλάβω τον τρόπο που λειτουργεί ο νους', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'⚛' },
+  { text:'Αισθάνομαι κούραση που δεν φεύγει παρόλο που κοιμάμαι', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Ψάχνω τρόπο να σταματήσω να σκέφτομαι συνέχεια', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Θέλω να βελτιώσω τις σχέσεις μου με την οικογένεια', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'♡' },
+  { text:'Νιώθω ότι η ζωή μου δεν έχει κατεύθυνση', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'Ψ' },
+  { text:'Θέλω να βρω ευχαρίστηση στα μικρά πράγματα της ζωής', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Αντιμετωπίζω πρόβλημα με τον ύπνο μου', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Θέλω να κατανοήσω γιατί υπάρχει πόνος στον κόσμο', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Νιώθω μοναξιά ακόμα και όταν είμαι με κόσμο', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'♡' },
+  { text:'Θέλω να ξεπεράσω μια δύσκολη περίοδο στη ζωή μου', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Ψάχνω τρόπους να διαχειριστώ τα χρήματά μου καλύτερα', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'☯' },
+  { text:'Θέλω να βρω σκοπό και νόημα στη δουλειά μου', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Νιώθω ότι δεν με καταλαβαίνει κανείς', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'♡' },
+  { text:'Θέλω να μάθω να λέω όχι χωρίς ενοχές', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'♡' },
+  { text:'Αντιμετωπίζω άγχος για το μέλλον και τις αλλαγές', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'☯' },
+  { text:'Θέλω να αναπτύξω την πνευματικότητά μου', dest:'church', label:'Πύλη Προσευχής', color:'#f0d060', emoji:'✝' },
+  { text:'Νιώθω ότι χάνω ενέργεια από ανθρώπους γύρω μου', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'♡' },
+  /* ── Επιπλέον 40 ερωτήματα ── */
+  { text:'Αισθάνομαι ότι τίποτα δεν έχει νόημα', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'Ψ' },
+  { text:'Θέλω να αλλάξω κάτι στον εαυτό μου αλλά δεν ξέρω πώς', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Νιώθω ενοχές για κάτι παλιό', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'Ψ' },
+  { text:'Έχω χάσει την εμπιστοσύνη μου στους άλλους', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'♡' },
+  { text:'Θέλω να σταματήσω να πληγώνω αυτούς που αγαπώ', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'♡' },
+  { text:'Αισθάνομαι ότι δεν αξίζω αγάπη', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'♡' },
+  { text:'Θέλω να μάθω να συγχωρώ', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'Ψ' },
+  { text:'Ανησυχώ συνέχεια για ό,τι μπορεί να συμβεί', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'☯' },
+  { text:'Θέλω να βρω πίστη σε κάτι ανώτερο', dest:'church', label:'Πύλη Προσευχής', color:'#f0d060', emoji:'✝' },
+  { text:'Δυσκολεύομαι να εκφράσω τα συναισθήματά μου', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'♡' },
+  { text:'Νιώθω ότι τρέχω πάντα χωρίς να φτάνω πουθενά', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'☯' },
+  { text:'Θέλω να βελτιώσω τη μνήμη και τη συγκέντρωσή μου', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'⚛' },
+  { text:'Αισθάνομαι μπλοκαρισμένος και χωρίς έμπνευση', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Θέλω να αντιμετωπίσω τον φόβο μου', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'Ψ' },
+  { text:'Νιώθω ότι δεν έχω χρόνο για τον εαυτό μου', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'☯' },
+  { text:'Θέλω να μάθω να αγαπώ τον εαυτό μου', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'♡' },
+  { text:'Αισθάνομαι άδειος εσωτερικά', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Θέλω να σταματήσω κακές συνήθειες', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Ψάχνω τρόπο να νιώθω πιο δυνατός', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Θέλω να κατανοήσω τι συμβαίνει μέσα μου', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Νιώθω ότι η ζωή με έχει αδικήσει', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Θέλω να βρω ηρεμία μέσα στο χάος', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Αισθάνομαι κολλημένος σε μια κατάσταση που δεν αλλάζει', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'Ψ' },
+  { text:'Θέλω να βελτιώσω την αυτοπεποίθησή μου', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Νιώθω ότι οι άλλοι με παρεξηγούν συνέχεια', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'♡' },
+  { text:'Θέλω να αντιμετωπίσω έναν χωρισμό ή απώλεια', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'♡' },
+  { text:'Ψάχνω κάτι να με εμπνεύσει ξανά', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Θέλω να κατανοήσω τον θάνατο και τη ζωή', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'Ψ' },
+  { text:'Αισθάνομαι ανασφάλεια για το μέλλον μου', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'☯' },
+  { text:'Θέλω να βρω ισορροπία ανάμεσα σε δουλειά και ξεκούραση', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Νιώθω ότι χρειάζομαι βαθιά εσωτερική αλλαγή', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Θέλω να ξανασυνδεθώ με τη φύση και τον εαυτό μου', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Αισθάνομαι ότι δεν έχω σκοπό', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Θέλω να μάθω να δίνω και να λαμβάνω αγάπη', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'♡' },
+  { text:'Νιώθω ότι κάτι λείπει από τη ζωή μου', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Θέλω να καταλάβω γιατί επαναλαμβάνω τα ίδια λάθη', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'Ψ' },
+  { text:'Αισθάνομαι πως κανείς δεν με ακούει', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'♡' },
+  { text:'Θέλω πνευματική ανάπτυξη και εσωτερική ωρίμανση', dest:'church', label:'Πύλη Προσευχής', color:'#f0d060', emoji:'✝' },
+  { text:'Νιώθω ότι χρειάζομαι βοήθεια αλλά δεν ξέρω πού να απευθυνθώ', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Θέλω να βρω τρόπο να χαλαρώνω αληθινά', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+
+/* --- Νέα κείμενα (κύμα 1) --- */
+  { text:'Ο νους μου δεν σταματάει ποτέ, ακόμα και όταν θέλω να ξεκουραστώ', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Νιώθω πως ζω αυτόματα, χωρίς να προσέχω πραγματικά τη μέρα μου', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Θέλω να μάθω να είμαι παρών, εδώ και τώρα', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Η αναπνοή μου γίνεται ρηχή όταν αγχώνομαι, και δεν ξέρω πώς να τη φροντίσω', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Ψάχνω έναν τρόπο να ηρεμήσω το μυαλό μου πριν κοιμηθώ', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Δυσκολεύομαι να μείνω σε μία σκέψη χωρίς να μου ξεφεύγει', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Θέλω να καλλιεργήσω περισσότερη υπομονή μέσα μου', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Νιώθω πως τρέχω από σκέψη σε σκέψη χωρίς ανάπαυλα', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Αναρωτιέμαι ποιος είμαι πραγματικά, πέρα από τους ρόλους μου', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Θέλω να καταλάβω γιατί φοβάμαι την αποτυχία τόσο πολύ', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Ψάχνω να βρω τι πραγματικά αξίζει στη ζωή μου', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Αναρωτιέμαι αν κάνω τις σωστές επιλογές ή απλώς ακολουθώ τους άλλους', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Θέλω να μάθω να σκέφτομαι πιο καθαρά, χωρίς προκαταλήψεις', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Νιώθω σύγχυση για το τι πιστεύω πραγματικά', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Θέλω να καταλάβω γιατί επαναλαμβάνω τα ίδια μοτίβα σκέψης', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Ψάχνω απαντήσεις για το γιατί υπάρχει αδικία στον κόσμο', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Θέλω να μάθω να αφήνω πράγματα που δεν μπορώ να ελέγξω', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Νιώθω πως φοβάμαι να δείξω τον αληθινό μου εαυτό στους άλλους', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Δυσκολεύομαι να εμπιστευτώ ξανά μετά από μια προδοσία', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Θέλω να μάθω να θέτω όρια χωρίς να νιώθω ενοχές', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Νιώθω πως δίνω πολύ περισσότερο απ\' όσο παίρνω στις σχέσεις μου', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Ψάχνω τρόπο να συγχωρήσω κάποιον που με πλήγωσε', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Θέλω να καταλάβω γιατί απομακρύνομαι όταν κάποιος με πλησιάζει', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Νιώθω ζήλια που δεν μπορώ να ελέγξω και με κατατρώει', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Θέλω να μάθω να είμαι μόνος μου χωρίς να νιώθω μοναξιά', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Αναζητώ γαλήνη μέσα από τον θόρυβο της καθημερινότητας', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Το σώμα μου μού στέλνει σήματα κόπωσης που αγνοώ συνέχεια', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Θέλω να φτιάξω μια πιο υγιεινή σχέση με το φαγητό', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Αναβάλλω συνέχεια πράγματα που ξέρω ότι πρέπει να κάνω', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Νιώθω πως δεν έχω ισορροπία ανάμεσα σε δουλειά και ζωή', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Θέλω να χτίσω καλύτερες καθημερινές συνήθειες', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Αισθάνομαι εξάντληση που δεν φεύγει με τον ύπνο', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Ψάχνω τρόπο να κινητοποιηθώ όταν νιώθω αδρανής', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Θέλω να μάθω να φροντίζω τον εαυτό μου χωρίς τύψεις', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Νιώθω πως έχω χάσει την ελπίδα μου για το μέλλον', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Ψάχνω κάτι να πιστέψω, μια πυξίδα για τη ζωή μου', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Θέλω να καταλάβω πώς λειτουργεί ο κόσμος γύρω μου', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Αναρωτιέμαι αν αξίζει να ελπίζω ξανά μετά από μια απογοήτευση', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Ψάχνω δύναμη να ξεκινήσω κάτι καινούργιο', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Θέλω να μάθω πώς η επιστήμη εξηγεί όσα νιώθω μέσα μου', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Νιώθω πως χρειάζομαι ένα θαύμα για να συνεχίσω', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Ψάχνω τρόπο να μιλήσω με τον Θεό, αλλά δεν ξέρω πώς', dest:'church', label:'Πύλη Προσευχής', color:'#f0d060', emoji:'✝' },
+  { text:'Θέλω να ξαναβρώ την πίστη που είχα κάποτε', dest:'church', label:'Πύλη Προσευχής', color:'#f0d060', emoji:'✝' },
+  { text:'Νιώθω την ανάγκη να προσευχηθώ αλλά δεν ξέρω τι να πω', dest:'church', label:'Πύλη Προσευχής', color:'#f0d060', emoji:'✝' },
+
+/* --- Νέα κείμενα (κύμα 2) --- */
+  { text:'Θέλω να μάθω να ζω πιο απλά, χωρίς περιττό θόρυβο', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Ο εγκέφαλός μου δεν σταματά να σχεδιάζει, ακόμα και τα Σαββατοκύριακα', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Ψάχνω τρόπο να είμαι λιγότερο αντιδραστικός σε ό,τι με ενοχλεί', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Θέλω να μάθω να χαλαρώνω χωρίς τηλέφωνο ή οθόνη', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Νιώθω πως βιάζομαι πάντα, ακόμα κι όταν δεν χρειάζεται', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Ψάχνω πώς να ηρεμήσω πριν από μια σημαντική συνάντηση ή εξέταση', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Θέλω να καταλάβω γιατί με πιάνει άγχος χωρίς προφανή αιτία', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Αναρωτιέμαι αν αξίζω πραγματικά αυτά που έχω καταφέρει', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Θέλω να μάθω να σκέφτομαι με μεγαλύτερη διαύγεια πριν αποφασίσω', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Ψάχνω να καταλάβω γιατί φοβάμαι τόσο την κριτική των άλλων', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Θέλω να ξεπεράσω τη σύγκριση του εαυτού μου με τους άλλους', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Νιώθω πως κυνηγάω στόχους που δεν είναι πραγματικά δικοί μου', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Ψάχνω απαντήσεις για το τι σημαίνει πραγματικά η ελευθερία', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Θέλω να μάθω πώς να μαθαίνω από τις αποτυχίες μου χωρίς αυτομαστίγωμα', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Δυσκολεύομαι να πω τι πραγματικά νιώθω στους ανθρώπους που αγαπώ', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Νιώθω πως φροντίζω τους άλλους αλλά ξεχνάω τον εαυτό μου', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Θέλω να καταλάβω γιατί τραβιέμαι πάντα από τους ίδιους «λάθος» ανθρώπους', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Ψάχνω τρόπο να διαχειριστώ μια δύσκολη σχέση με γονιό', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Νιώθω πληγωμένος από κάτι που μου είπε κάποιος κοντινός μου', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Θέλω να μάθω να χαίρομαι για την επιτυχία των άλλων χωρίς πικρία', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Αναζητώ τρόπο να κάνω ειρήνη με το παρελθόν μου', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Νιώθω ενοχή όταν βάζω τον εαυτό μου πρώτο', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Θέλω να χτίσω πιο υγιεινές καθημερινές συνήθειες φαγητού', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Νιώθω πως το σώμα μου δεν έχει την ενέργεια που είχε παλιά', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Ψάχνω τρόπο να οργανώσω καλύτερα τη μέρα μου', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Θέλω να σταματήσω να αναβάλλω το ραντεβού μου με τον γιατρό', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Νιώθω πως δεν κοιμάμαι αρκετά καλά τα τελευταία χρόνια', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Ψάχνω κίνητρο να ξεκινήσω να ασκούμαι ξανά', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Θέλω να καταλάβω γιατί λαχταρώ ζάχαρη όταν αγχώνομαι', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Νιώθω πως η ζωή μου δεν έχει το νόημα που περίμενα', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Ψάχνω δύναμη να συνεχίσω μετά από μια μεγάλη απογοήτευση', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Θέλω να καταλάβω πώς η επιστήμη εξηγεί το άγχος και τον φόβο', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Αναζητώ ελπίδα σε μια δύσκολη οικογενειακή κατάσταση', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Θέλω να νιώσω πιο κοντά στον Θεό στην καθημερινότητά μου', dest:'church', label:'Πύλη Προσευχής', color:'#f0d060', emoji:'✝' },
+  { text:'Ψάχνω παρηγοριά μετά από μια απώλεια αγαπημένου προσώπου', dest:'church', label:'Πύλη Προσευχής', color:'#f0d060', emoji:'✝' },
+  { text:'Νιώθω την ανάγκη να ανάψω ένα κερί και να ηρεμήσω', dest:'church', label:'Πύλη Προσευχής', color:'#f0d060', emoji:'✝' },
+
+/* --- Νέα κείμενα (κύμα 3) --- */
+  { text:'Θέλω να μάθω να μένω ήρεμος όταν όλα γύρω μου είναι χαοτικά', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Νιώθω πως ζω πάντα ένα βήμα μπροστά από τον εαυτό μου, ποτέ στο τώρα', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Ψάχνω τρόπο να κοιμηθώ χωρίς το μυαλό μου να τρέχει', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Θέλω να σταματήσω να παίρνω τα πάντα προσωπικά', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Νιώθω πως χρειάζομαι μια παύση από τον εαυτό μου', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Ψάχνω γαλήνη μέσα από την καθημερινή βιασύνη', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Θέλω να αντιμετωπίζω τις κρίσεις με περισσότερη ψυχραιμία', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Αναρωτιέμαι αν ζω τη ζωή μου ή τη ζωή που περίμεναν από μένα', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Θέλω να μάθω να παίρνω αποφάσεις χωρίς φόβο μετάνοιας', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Ψάχνω να καταλάβω γιατί δεν νιώθω ποτέ αρκετά ικανοποιημένος', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Θέλω να δω τη ζωή μου με μεγαλύτερη διαύγεια, χωρίς αυταπάτες', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Νιώθω πως κυνηγάω επιτυχία που δεν ξέρω καν αν θέλω', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Ψάχνω νόημα σε μια δουλειά που νιώθω άδεια', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Θέλω να καταλάβω τι πραγματικά σημαίνει να είσαι ελεύθερος', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Δυσκολεύομαι να δεχτώ αγάπη όταν μου προσφέρεται ειλικρινά', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Νιώθω πως επαναλαμβάνω τα ίδια λάθη σε κάθε μου σχέση', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Θέλω να μάθω να επικοινωνώ χωρίς να φοβάμαι τη σύγκρουση', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Νιώθω πως έχω χάσει την επαφή με παλιούς φίλους και μου λείπει', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Ψάχνω τρόπο να δείξω ευαλωτότητα χωρίς να νιώθω εκτεθειμένος', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Θέλω να καταλάβω γιατί νιώθω άβολα όταν με επαινούν', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Αναζητώ τρόπο να ξεπεράσω τον φόβο της εγκατάλειψης', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Θέλω να βελτιώσω τη σχέση μου με την εικόνα του σώματός μου', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Νιώθω πως η καθημερινότητά μου έχει γίνει μονότονη και βαρετή', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Ψάχνω τρόπο να διαχειριστώ καλύτερα τον χρόνο μου', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Θέλω να σταματήσω να αναβάλλω τη φροντίδα της υγείας μου', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Νιώθω πως δεν έχω πια όρεξη για πράγματα που παλιά μου άρεσαν', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Ψάχνω κίνητρο να φροντίσω καλύτερα το σώμα μου', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Νιώθω πως έχω χάσει την πίστη μου στους ανθρώπους', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Ψάχνω λόγο να συνεχίσω μετά από μια σειρά αποτυχιών', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Θέλω να καταλάβω πώς η επιστήμη εξηγεί τη διάθεση και τα συναισθήματα', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Αναζητώ ελπίδα για το μέλλον της υγείας μου', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Θέλω να νιώσω ξανά τη σύνδεση με τον Θεό που είχα κάποτε', dest:'church', label:'Πύλη Προσευχής', color:'#f0d060', emoji:'✝' },
+  { text:'Ψάχνω δύναμη μέσα από την πίστη σε μια δύσκολη περίοδο', dest:'church', label:'Πύλη Προσευχής', color:'#f0d060', emoji:'✝' },
+  { text:'Νιώθω την ανάγκη να ευχαριστήσω για όσα έχω στη ζωή μου', dest:'church', label:'Πύλη Προσευχής', color:'#f0d060', emoji:'✝' },
+
+/* --- Νέα κείμενα (κύμα 4) --- */
+  { text:'Θέλω να μάθω να χαλαρώνω το σώμα μου όταν νιώθω ένταση', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Νιώθω πως ζω μόνιμα σε κατάσταση συναγερμού, χωρίς λόγο', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Ψάχνω τρόπο να ηρεμήσω πριν μια δύσκολη συζήτηση', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Θέλω να μάθω να αφήνω τις σκέψεις να περνούν χωρίς να με παρασύρουν', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Νιώθω πως χρειάζομαι λίγη σιωπή μακριά από όλους', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Ψάχνω πώς να μείνω συγκεντρωμένος σε ένα πράγμα τη φορά', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Θέλω να καταλάβω γιατί δεν μπορώ να χαλαρώσω ούτε στις διακοπές', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Αναρωτιέμαι αν οι αξίες μου είναι πραγματικά δικές μου ή κληρονομημένες', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Θέλω να μάθω να σκέφτομαι πιο ανεξάρτητα, χωρίς επιρροές', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Ψάχνω να καταλάβω γιατί με τρομάζει η ιδέα της αλλαγής', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Θέλω να βρω το θάρρος να ζήσω πιο αυθεντικά', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Νιώθω πως έχω χάσει την περιέργειά μου για τη ζωή', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Ψάχνω απαντήσεις για το πώς να διαχειριστώ την αβεβαιότητα', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Θέλω να καταλάβω γιατί επαναλαμβάνω τα ίδια λάθη ξανά και ξανά', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Δυσκολεύομαι να δείξω στοργή χωρίς να νιώθω αμήχανα', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Νιώθω πως φοβάμαι τη δέσμευση σε μια σχέση', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Θέλω να μάθω να συγχωρώ τον εαυτό μου για παλιά λάθη σε σχέσεις', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Νιώθω πως δεν με καταλαβαίνουν πραγματικά οι γύρω μου', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Ψάχνω τρόπο να ξαναχτίσω μια σχέση που έχει ραγίσει', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Θέλω να καταλάβω γιατί απομονώνομαι όταν πονάω', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Αναζητώ ισορροπία ανάμεσα στη δική μου ζωή και τη φροντίδα των άλλων', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Θέλω να χτίσω μια πιο υγιή σχέση με την άσκηση', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Νιώθω πως αναβάλλω συνέχεια τη φροντίδα του εαυτού μου', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Ψάχνω τρόπο να μειώσω τον χρόνο μου στην οθόνη', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Θέλω να καταλάβω γιατί νιώθω ενοχή όταν ξεκουράζομαι', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Νιώθω πως η ζωή μου έχει γίνει μια ατέλειωτη λίστα υποχρεώσεων', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Ψάχνω κίνητρο να φτιάξω καλύτερες συνήθειες φαγητού', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Νιώθω πως δεν αξίζω τα καλά πράγματα που μου συμβαίνουν', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Ψάχνω δύναμη να ξεπεράσω έναν φόβο που με κρατά πίσω', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Θέλω να καταλάβω πώς η επιστήμη εξηγεί τη δύναμη της ελπίδας', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Αναζητώ νόημα μετά από μια μεγάλη αλλαγή στη ζωή μου', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Θέλω να μάθω να προσεύχομαι πιο ουσιαστικά', dest:'church', label:'Πύλη Προσευχής', color:'#f0d060', emoji:'✝' },
+  { text:'Ψάχνω τρόπο να νιώσω λιγότερο μόνος στην πίστη μου', dest:'church', label:'Πύλη Προσευχής', color:'#f0d060', emoji:'✝' },
+  { text:'Νιώθω την ανάγκη να ζητήσω συγχώρεση για κάτι που έκανα', dest:'church', label:'Πύλη Προσευχής', color:'#f0d060', emoji:'✝' },
+
+/* --- Νέα κείμενα (κύμα 5) --- */
+  { text:'Θέλω να μάθω να μένω παρών όταν είμαι με ανθρώπους που αγαπώ', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Νιώθω πως ο νους μου γεμίζει με σκέψεις μόλις ξυπνήσω', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Ψάχνω τρόπο να χαλαρώνω το βράδυ χωρίς αλκοόλ ή φαγητό', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Θέλω να μάθω να ακούω το σώμα μου πριν φτάσει στα όριά του', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Νιώθω πως η προσοχή μου διασπάται συνεχώς από το κινητό', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Ψάχνω γαλήνη μέσα από μια δύσκολη οικονομική περίοδο', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Θέλω να καταλάβω γιατί νιώθω άγχος ακόμα και σε ήρεμες στιγμές', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Αναρωτιέμαι αν έχω χάσει την επαφή με το ποιος πραγματικά είμαι', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Θέλω να μάθω να δέχομαι όσα δεν μπορώ να αλλάξω', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Ψάχνω να καταλάβω γιατί φοβάμαι να ονειρευτώ μεγάλα', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Θέλω να βρω το κουράγιο να αλλάξω κατεύθυνση στη ζωή μου', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Νιώθω πως έχω γίνει πιο κυνικός απ\' όσο θα ήθελα', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Ψάχνω απαντήσεις για το πώς να ζήσω με λιγότερη τελειομανία', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Θέλω να καταλάβω γιατί με απασχολεί τόσο η γνώμη των άλλων', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Δυσκολεύομαι να δείξω ευγνωμοσύνη στους ανθρώπους που με αγαπούν', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Νιώθω πως έχω χτίσει τείχη γύρω από την καρδιά μου', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Θέλω να μάθω να διαχειρίζομαι τη σύγκρουση χωρίς να απομακρύνομαι', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Νιώθω πως αγαπώ πιο εύκολα απ\' όσο δέχομαι αγάπη', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Ψάχνω τρόπο να ξεπεράσω μια απιστία, δική μου ή του συντρόφου μου', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Θέλω να καταλάβω γιατί φοβάμαι να μείνω μόνος', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Αναζητώ πιο υγιή όρια με απαιτητικά μέλη της οικογένειάς μου', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Θέλω να ξαναβρώ την ενέργεια που είχα παλιά', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Νιώθω πως παραμελώ τον ύπνο μου για να προλάβω τα πάντα', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Ψάχνω τρόπο να σταματήσω να αναβάλλω τις εξετάσεις υγείας μου', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Θέλω να καταλάβω γιατί νιώθω ενοχή όταν λέω όχι σε δουλειά', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Νιώθω πως η ζωή μου έχει χάσει τη ζωντάνια της', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Ψάχνω κίνητρο να φροντίσω καλύτερα τον εαυτό μου φέτος', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Νιώθω πως έχω απογοητεύσει τον εαυτό μου πολλές φορές', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Ψάχνω δύναμη να συγχωρήσω τον εαυτό μου για ένα λάθος', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Θέλω να καταλάβω πώς η επιστήμη εξηγεί την ανθρώπινη ανθεκτικότητα', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Αναζητώ ελπίδα σε μια περίοδο μεγάλης αβεβαιότητας', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Θέλω να νιώσω γαλήνη μέσα από την προσευχή', dest:'church', label:'Πύλη Προσευχής', color:'#f0d060', emoji:'✝' },
+  { text:'Ψάχνω τρόπο να συνδεθώ ξανά με την εκκλησία μετά από καιρό', dest:'church', label:'Πύλη Προσευχής', color:'#f0d060', emoji:'✝' },
+  { text:'Νιώθω την ανάγκη να αφιερώσω λίγη ώρα στη σιωπή και στον Θεό', dest:'church', label:'Πύλη Προσευχής', color:'#f0d060', emoji:'✝' },
+
+/* --- Νέα κείμενα (κύμα 6) --- */
+  { text:'Θέλω να μάθω να μένω ήρεμος όταν κάτι δεν πάει όπως το σχεδίασα', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Νιώθω πως δεν έχω πραγματικό διάλειμμα ούτε στιγμή στη μέρα μου', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Ψάχνω τρόπο να ηρεμήσω πριν κοιμηθώ, χωρίς κινητό', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Θέλω να μάθω να αντιμετωπίζω το άγχος πριν με κατακλύσει', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Νιώθω πως χρειάζομαι πιο πολλή υπομονή με τον εαυτό μου', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Ψάχνω πώς να μένω ήρεμος μέσα σε μια χαοτική οικογένεια', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Θέλω να καταλάβω γιατί δυσκολεύομαι τόσο να χαλαρώσω', dest:'meditation', label:'Διαλογισμός & Νους', color:'#80e0ff', emoji:'◎' },
+  { text:'Αναρωτιέμαι αν έχω χτίσει τη ζωή μου γύρω από λάθος προτεραιότητες', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Θέλω να μάθω να εμπιστεύομαι περισσότερο την κρίση μου', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Ψάχνω να καταλάβω γιατί με τρομάζει να είμαι μόνος με τις σκέψεις μου', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Θέλω να βρω τρόπο να ζω με λιγότερη ενοχή για το παρελθόν', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Νιώθω πως αναζητώ διαρκώς επικύρωση από τους άλλους', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Ψάχνω απαντήσεις για το πώς να χειριστώ μια μεγάλη απώλεια', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Θέλω να καταλάβω γιατί δυσκολεύομαι να τελειώσω αυτά που ξεκινάω', dest:'wisdom-philosophy', label:'Γνώση & Φιλοσοφία', color:'#ffe060', emoji:'✦' },
+  { text:'Δυσκολεύομαι να πιστέψω πως κάποιος με αγαπά χωρίς όρους', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Νιώθω πως κρίνω τους ανθρώπους πιο αυστηρά απ\' όσο θα ήθελα', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Θέλω να μάθω να μένω κοντά σε κάποιον χωρίς να χάνω τον εαυτό μου', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Νιώθω πως φοβάμαι να ζητήσω αυτό που χρειάζομαι σε μια σχέση', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Ψάχνω τρόπο να συγχωρήσω έναν γονιό για παλιές πληγές', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Θέλω να καταλάβω γιατί τραβιέμαι από σχέσεις που με εξαντλούν', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Αναζητώ πιο αυθεντική σύνδεση με τους ανθρώπους γύρω μου', dest:'mystery-relations', label:'Γαλήνη & Σχέσεις', color:'#ff8099', emoji:'●' },
+  { text:'Θέλω να χτίσω μια πιο ήρεμη σχέση με το φαγητό και το σώμα μου', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Νιώθω πως η κούρασή μου δεν φεύγει όσο κι αν ξεκουράζομαι', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Ψάχνω τρόπο να βάλω τάξη στο χάος της καθημερινότητάς μου', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Θέλω να σταματήσω να θυσιάζω τον ύπνο μου για δουλειά', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Νιώθω πως δεν προλαβαίνω να φροντίσω τον εαυτό μου καθόλου', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Ψάχνω κίνητρο να ξαναρχίσω μια δραστηριότητα που αγαπούσα', dest:'photos-daily', label:'Υγεία & Καθημερινότητα', color:'#80f098', emoji:'♥' },
+  { text:'Νιώθω πως έχω χάσει την αίσθηση σκοπού στη ζωή μου', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Ψάχνω δύναμη να ξεκινήσω ξανά μετά από μια μεγάλη πτώση', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Θέλω να καταλάβω πώς η επιστήμη εξηγεί τη σύνδεση σώματος και ψυχής', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Αναζητώ ελπίδα καθώς μεγαλώνω και αλλάζει η ζωή μου', dest:'wisdom2-science', label:'Ελπίδα & Επιστήμη', color:'#ffb060', emoji:'☀' },
+  { text:'Θέλω να νιώσω την παρουσία του Θεού πιο έντονα', dest:'church', label:'Πύλη Προσευχής', color:'#f0d060', emoji:'✝' },
+  { text:'Ψάχνω παρηγοριά σε μια δύσκολη περίοδο ασθένειας', dest:'church', label:'Πύλη Προσευχής', color:'#f0d060', emoji:'✝' },
+  { text:'Νιώθω την ανάγκη να αφήσω το βάρος μου σε ανώτερη δύναμη', dest:'church', label:'Πύλη Προσευχής', color:'#f0d060', emoji:'✝' },
+];
+
+const QUIZ_ADVICE_RULES = {
+  'meditation': [
+    [['δεν σταματάει', 'δεν σταματά να σχεδιάζει', 'τρέχω από σκέψη', 'γεμίζει με σκέψεις μόλις ξυπνήσω', 'μία σκέψη χωρίς να μου ξεφεύγει'], `Ο νους που δεν σταματά δεν είναι βλάβη — είναι η φυσική του λειτουργία, να παράγει σκέψη μετά από σκέψη. Το ζητούμενο δεν είναι να τον «κλείσεις», αλλά να μάθεις να μην ακολουθείς αυτόματα κάθε σκέψη που περνά. Με απλή, καθημερινή εξάσκηση επίγνωσης, το κενό ανάμεσα σε σένα και τις σκέψεις σου μεγαλώνει σταδιακά. Η πύλη <strong>@@LABEL@@</strong> έχει συγκεκριμένες πρακτικές ακριβώς γι' αυτό.`],
+    [['κοιμηθώ', 'πριν κοιμηθώ'], `Το άγχος πριν τον ύπνο συχνά δεν αφορά τον ύπνο καθαυτό, αλλά τον νου που εκμεταλλεύεται την ησυχία της νύχτας για να επεξεργαστεί ό,τι απωθήσαμε όλη μέρα. Μια σύντομη, σταθερή νυχτερινή τελετουργία —χωρίς οθόνες, με αργή αναπνοή— στέλνει στο σώμα το μήνυμα πως είναι πια ασφαλές να χαλαρώσει. Η πύλη <strong>@@LABEL@@</strong> έχει πρακτικές φτιαγμένες ακριβώς για το βράδυ.`],
+    [['ζω αυτόματα', 'παρών, εδώ και τώρα', 'ένα βήμα μπροστά από τον εαυτό μου', 'μένω παρών όταν είμαι με ανθρώπους'], `Η ζωή σε «αυτόματο πιλότο» δεν είναι έλλειψη θέλησης — είναι φυσιολογικό αποτέλεσμα ενός εγκεφάλου που εξοικονομεί ενέργεια μέσω συνήθειας. Η επιστροφή στο παρόν δεν χρειάζεται δραματική αλλαγή ζωής, μόνο μικρές, συχνές παύσεις: μία αναπνοή, μία παρατήρηση του γύρω σου, ξανά και ξανά. Η πύλη <strong>@@LABEL@@</strong> σε βοηθά να το χτίσεις αυτό, βήμα-βήμα.`],
+    [['αναπνοή μου γίνεται ρηχή', 'χαλαρώνω το σώμα μου όταν νιώθω ένταση', 'ακούω το σώμα μου'], `Το σώμα συχνά ξέρει πως αγχώνεσαι πριν το καταλάβει ο νους — η ρηχή αναπνοή, η ένταση στους ώμους, είναι πρώιμα σήματα. Μαθαίνοντας να τα αναγνωρίζεις νωρίς, αποκτάς πολύτιμο χρόνο να παρέμβεις πριν το άγχος κλιμακωθεί. Η πύλη <strong>@@LABEL@@</strong> έχει απλές, σωματικές πρακτικές γι' αυτό ακριβώς.`],
+    [['μείνω σε μία σκέψη', 'συγκεντρωμένος σε ένα πράγμα', 'προσοχή μου διασπάται συνεχώς από το κινητό'], `Η δυσκολία συγκέντρωσης σήμερα δεν είναι προσωπική αδυναμία — ζούμε σε περιβάλλον σχεδιασμένο να διασπά την προσοχή μας κάθε λίγα δευτερόλεπτα. Η ικανότητα να μένεις σε ένα πράγμα είναι δεξιότητα που ξαναχτίζεται με εξάσκηση, όχι έμφυτο χάρισμα που είτε έχεις είτε όχι. Η πύλη <strong>@@LABEL@@</strong> προσφέρει ακριβώς τέτοιες ασκήσεις.`],
+    [['υπομονή', 'λιγότερο αντιδραστικός', 'τα πάντα προσωπικά'], `Η αντίδραση χωρίς σκέψη είναι ο πιο γρήγορος δρόμος του εγκεφάλου, αλλά όχι πάντα ο σοφότερος. Ανάμεσα στο ερέθισμα και την αντίδρασή σου υπάρχει πάντα ένα μικρό κενό — η εξάσκηση επίγνωσης δεν το δημιουργεί, απλώς το διευρύνει, δίνοντάς σου περισσότερο χώρο να επιλέξεις. Η πύλη <strong>@@LABEL@@</strong> σε βοηθά να το καλλιεργήσεις.`],
+    [['ζω πιο απλά', 'χαλαρώνω χωρίς τηλέφωνο', 'χαλαρώνω το βράδυ χωρίς αλκοόλ'], `Ψάχνουμε συχνά χαλάρωση σε ερεθίσματα —οθόνη, φαγητό, ποτό— που στην πραγματικότητα κρατούν το νευρικό σύστημα σε ήπια εγρήγορση, όχι πραγματική ηρεμία. Η αληθινή χαλάρωση μαθαίνεται ξανά, σαν δεξιότητα, μέσα από απλές πρακτικές σιωπής και αναπνοής. Η πύλη <strong>@@LABEL@@</strong> είναι καλό σημείο εκκίνησης.`],
+    [['βιάζομαι πάντα', 'τρέχω πάντα χωρίς'], `Η μόνιμη βιασύνη, ακόμα κι όταν δεν υπάρχει πραγματική πίεση χρόνου, είναι συχνά μαθημένη συνήθεια του νευρικού συστήματος, όχι πραγματική ανάγκη. Το σώμα έμαθε να λειτουργεί σε ένταση, και χρειάζεται σταδιακή, επαναλαμβανόμενη υπενθύμιση πως είναι ασφαλές να επιβραδύνει. Η πύλη <strong>@@LABEL@@</strong> προσφέρει ακριβώς αυτή την υπενθύμιση.`],
+    [['άγχος χωρίς προφανή αιτία', 'άγχος ακόμα και σε ήρεμες στιγμές', 'μόνιμα σε κατάσταση συναγερμού'], `Το άγχος χωρίς εμφανή αιτία μπερδεύει, αλλά συχνά έχει εξήγηση — το νευρικό σύστημα μπορεί να παραμένει σε κατάσταση επαγρύπνησης από συσσωρευμένο, παλιό στρες, ακόμα κι όταν οι εξωτερικές συνθήκες είναι ήρεμες. Δεν χρειάζεται να βρεις «την αιτία» για να αρχίσεις να ηρεμείς το σώμα σου. Η πύλη <strong>@@LABEL@@</strong> έχει πρακτικές που δουλεύουν ανεξάρτητα από την αιτία.`],
+    [['πριν από μια σημαντική συνάντηση', 'πριν μια δύσκολη συζήτηση'], `Πριν από μια απαιτητική στιγμή, το σώμα προετοιμάζεται φυσιολογικά με ένταση — το ζήτημα δεν είναι να την εξαφανίσεις, αλλά να τη μετατρέψεις σε εστιασμένη ενέργεια αντί για παραλυτικό άγχος. Λίγα λεπτά αργής αναπνοής πριν μπορούν να κάνουν πραγματική διαφορά. Η πύλη <strong>@@LABEL@@</strong> έχει σύντομες, πρακτικές τεχνικές ακριβώς γι' αυτές τις στιγμές.`],
+    [['όλα γύρω μου είναι χαοτικά', 'κρίσεις με περισσότερη ψυχραιμία'], `Η ψυχραιμία μέσα σε μια κρίση δεν είναι έμφυτο χάρισμα — είναι δεξιότητα που χτίζεται σε ήρεμες στιγμές, ώστε να είναι διαθέσιμη όταν πραγματικά τη χρειαστείς. Κανείς δεν μαθαίνει να κολυμπά μέσα στην καταιγίδα. Η πύλη <strong>@@LABEL@@</strong> σε βοηθά να χτίσεις αυτή τη θεμελιώδη ηρεμία τώρα, πριν τη χρειαστείς.`],
+    [['παύση από τον εαυτό μου', 'λίγη σιωπή μακριά από όλους'], `Η ανάγκη για σιωπή και απόσταση δεν είναι απόρριψη των άλλων — είναι υγιής υπενθύμιση πως χρειάζεσαι χώρο για να ξαναγεμίσεις. Δεν χρειάζεται μεγάλη απόδραση· μερικές φορές αρκούν δέκα λεπτά πραγματικής, αδιατάρακτης σιωπής τη μέρα. Η πύλη <strong>@@LABEL@@</strong> τιμά ακριβώς αυτή την ανάγκη.`],
+    [['δύσκολη οικονομική περίοδο', 'χαλαρώσω ούτε στις διακοπές'], `Η ένταση δεν φεύγει πάντα με τις εξωτερικές συνθήκες — ακόμα και σε διακοπές, ένας αγχωμένος νους παραμένει αγχωμένος, γιατί το άγχος συχνά είναι μαθημένη εσωτερική κατάσταση, όχι μόνο αντίδραση σε συνθήκες. Η γαλήνη καλλιεργείται εσωτερικά, ανεξάρτητα από το πόσο ήρεμο είναι το περιβάλλον. Η πύλη <strong>@@LABEL@@</strong> σε βοηθά σε αυτή την εσωτερική δουλειά.`],
+    [['ευχαρίστηση στα μικρά πράγματα'], `Η ικανότητα να απολαμβάνεις τα μικρά πράγματα —μια γεύση, ένα χαμόγελο, μια ανάσα ήλιου— δεν είναι έμφυτο χάρισμα, είναι δεξιότητα που ατροφεί όταν ζούμε βιαστικά και ξαναχτίζεται με συνειδητή προσοχή. Η πύλη <strong>@@LABEL@@</strong> έχει πρακτικές ακριβώς γι' αυτό.`],
+    [['κατανοήσω τι συμβαίνει μέσα μου'], `Η κατανόηση του τι συμβαίνει μέσα μας δεν έρχεται πάντα με λόγια αμέσως — μερικές φορές χρειάζεται πρώτα απλή, σιωπηλή παρατήρηση, χωρίς να βιάζεσαι να εξηγήσεις τα πάντα. Η πύλη <strong>@@LABEL@@</strong> προσφέρει τέτοιες πρακτικές παρατήρησης.`],
+    [['χρειάζομαι βαθιά εσωτερική αλλαγή'], `Η βαθιά εσωτερική αλλαγή σπάνια συμβαίνει απότομα — χτίζεται σταδιακά, μέσα από καθημερινή, υπομονετική εξάσκηση επίγνωσης. Η πύλη <strong>@@LABEL@@</strong> είναι καλό σημείο εκκίνησης για αυτή την πορεία.`],
+    [['ξανασυνδεθώ με τη φύση και τον εαυτό μου'], `Η σύνδεση με τη φύση και ο εαυτός μας συχνά χάνονται μαζί, στη βιασύνη της σύγχρονης ζωής, και ξαναβρίσκονται μαζί επίσης — μέσα από απλή, αργή παρουσία. Η πύλη <strong>@@LABEL@@</strong> προσφέρει σκέψεις σε αυτή την επανασύνδεση.`],
+    [['βρω τρόπο να χαλαρώνω αληθινά'], `Η αληθινή χαλάρωση διαφέρει από την παθητική κατανάλωση ερεθισμάτων (οθόνη, τηλεόραση) — είναι ενεργή κατάσταση του νευρικού συστήματος που χτίζεται με συγκεκριμένες πρακτικές, όχι μόνο με «να μην κάνεις τίποτα». Η πύλη <strong>@@LABEL@@</strong> έχει τέτοιες πρακτικές.`],
+    [['γαλήνη μέσα από την καθημερινή βιασύνη'], `Η γαλήνη μέσα στη βιασύνη δεν σημαίνει να σταματήσεις τη βιασύνη γύρω σου — σημαίνει να χτίσεις ένα εσωτερικό σημείο σταθερότητας που δεν παρασύρεται από αυτήν. Η πύλη <strong>@@LABEL@@</strong> προσφέρει πρακτικές γι' αυτό.`],
+    [['αφήνω τις σκέψεις να περνούν χωρίς να με παρασύρουν'], `Η ικανότητα να αφήνεις μια σκέψη να περάσει χωρίς να την ακολουθήσεις είναι από τις πιο θεμελιώδεις δεξιότητες επίγνωσης, και χτίζεται σταδιακά, με απλή, επαναλαμβανόμενη εξάσκηση. Η πύλη <strong>@@LABEL@@</strong> έχει πρακτικές γι' αυτό.`],
+  ],
+  'wisdom-philosophy': [
+    [['τι θέλω στη ζωή μου', 'δεν έχει κατεύθυνση', 'κάτι λείπει από τη ζωή μου'], `Η αίσθηση πως λείπει κατεύθυνση δεν σημαίνει πως κάτι είναι χαλασμένο μέσα σου — συχνά σημαίνει πως έχεις ξεπεράσει τους παλιούς σου στόχους και δεν έχεις ακόμα διατυπώσει τους νέους. Δεν χρειάζεται να βρεις αμέσως «τον σκοπό ζωής» — αρκεί το επόμενο μικρό βήμα προς κάτι που σε ελκύει. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα που βοηθούν ακριβώς σε αυτή την αναζήτηση.`],
+    [['σκοπό και νόημα στη δουλειά', 'νόημα σε μια δουλειά που νιώθω άδεια'], `Το κενό στη δουλειά συχνά δεν λύνεται με αλλαγή θέσης, αλλά με αλλαγή σχέσης — πώς βλέπεις αυτό που κάνεις, σε ποιον/τι εξυπηρετεί, τι μαθαίνεις μέσα από αυτό. Μερικές φορές το νόημα δεν βρίσκεται έτοιμο σε μια «τέλεια» δουλειά, αλλά χτίζεται μέσα στην ίδια τη δουλειά που ήδη έχεις. Η πύλη <strong>@@LABEL@@</strong> προσφέρει διαφορετικές οπτικές πάνω σε αυτό.`],
+    [['τίποτα δεν έχει νόημα', 'ζωή μου δεν έχει το νόημα'], `Η αίσθηση πως τίποτα δεν έχει νόημα είναι από τις πιο βαριές ανθρώπινες εμπειρίες, και αξίζει σοβαρή προσοχή — αν είναι έντονη ή παρατεταμένη, μια συζήτηση με ειδικό μπορεί να βοηθήσει πολύ. Πέρα από αυτό, πολλοί φιλόσοφοι συμφωνούν πως το νόημα δεν «βρίσκεται» έτοιμο — χτίζεται σταδιακά, μέσα από μικρές συνδέσεις και πράξεις. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα σε αυτή την κατεύθυνση.`],
+    [['ενοχές για κάτι παλιό', 'μάθω να συγχωρώ'], `Η παρατεταμένη ενοχή σπάνια οδηγεί σε πραγματική διόρθωση — συχνά απλώς μας εξαντλεί χωρίς να βοηθά κανέναν, ούτε καν εμάς τους ίδιους. Αν υπάρχει κάτι συγκεκριμένο να διορθωθεί, αξίζει να γίνει· αν όχι, η συγχώρεση του εαυτού σου δεν είναι επιβράβευση του λάθους, είναι απελευθέρωση από ένα βάρος που δεν εξυπηρετεί πια. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα ακριβώς γι' αυτό.`],
+    [['μπλοκαρισμένος και χωρίς έμπνευση'], `Η έλλειψη έμπνευσης συχνά δεν λύνεται περιμένοντας να «έρθει» ξανά, αλλά ξεκινώντας να κινείσαι, έστω ατελώς — η κίνηση συχνά προηγείται της έμπνευσης, όχι το αντίστροφο. Η πύλη <strong>@@LABEL@@</strong> έχει σκέψεις που μπορούν να ξεκλειδώσουν κάτι.`],
+    [['αντιμετωπίσω τον φόβο μου', 'φοβάμαι την αποτυχία', 'τρομάζει η ιδέα της αλλαγής'], `Ο φόβος δεν εξαφανίζεται περιμένοντας να νιώσεις έτοιμος — σχεδόν κανείς δεν ένιωσε ποτέ πλήρως έτοιμος πριν κάνει κάτι σημαντικό. Η ετοιμότητα έρχεται συνήθως μέσα από την ίδια την πράξη, όχι πριν από αυτήν. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα που βοηθούν να ξεκινήσεις παρά τον φόβο, όχι μετά την εξαφάνισή του.`],
+    [['κολλημένος σε μια κατάσταση που δεν αλλάζει'], `Το να νιώθεις κολλημένος συχνά σημαίνει πως κάποιο κομμάτι σου ήδη ξέρει τι χρειάζεται να αλλάξει, αλλά κάτι άλλο —φόβος, άνεση, αβεβαιότητα— το κρατά πίσω. Το πρώτο βήμα δεν είναι η λύση, είναι η ειλικρινής αναγνώριση τι ακριβώς σε κρατά εκεί. Η πύλη <strong>@@LABEL@@</strong> βοηθά σε αυτή την αναγνώριση.`],
+    [['αυτοπεποίθησή μου'], `Η αυτοπεποίθηση δεν χτίζεται περιμένοντας να νιώσεις σίγουρος πρώτα — χτίζεται μέσα από μικρές, επαναλαμβανόμενες αποδείξεις πως μπορείς να αντέξεις ό,τι κι αν συμβεί, ακόμα και όταν κάτι πάει στραβά. Η πύλη <strong>@@LABEL@@</strong> έχει σκέψεις που ενισχύουν αυτή τη διαδικασία.`],
+    [['κατανοήσω τον θάνατο'], `Ο φόβος του θανάτου, λένε πολλοί φιλόσοφοι, είναι συχνά φόβος πως δεν προλάβαμε να ζήσουμε αληθινά — όχι φόβος για την ίδια την ανυπαρξία. Η αντιμετώπισή του, παραδόξως, οδηγεί συχνά σε πιο γεμάτη, πιο συνειδητή ζωή, όχι σε απόγνωση. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα που αγγίζουν αυτό το ερώτημα με σεβασμό.`],
+    [['επαναλαμβάνω τα ίδια λάθη', 'ίδια μοτίβα σκέψης'], `Τα επαναλαμβανόμενα μοτίβα δεν είναι τύχη — συνήθως υπάρχει ένα κοινό στοιχείο που το κουβαλάς εσύ σε κάθε κατάσταση, όχι η κατάσταση καθαυτή. Η αναγνώριση αυτού του μοτίβου, χωρίς αυτοκριτική, είναι το πρώτο βήμα να το σπάσεις. Η πύλη <strong>@@LABEL@@</strong> βοηθά σε αυτή τη διαδικασία αναγνώρισης.`],
+    [['ποιος είμαι πραγματικά, πέρα από τους ρόλους', 'χάσει την επαφή με το ποιος πραγματικά είμαι'], `Οι ρόλοι που παίζουμε —γονιός, εργαζόμενος, σύντροφος— δεν είναι ψεύτικοι, αλλά δεν είναι ολόκληρη η ταυτότητά μας. Κάτω από αυτούς τους ρόλους υπάρχει κάτι πιο σταθερό, που αξίζει τον χρόνο και τον χώρο να το ξαναγνωρίσεις. Η πύλη <strong>@@LABEL@@</strong> προσφέρει σκέψεις για αυτή την αναζήτηση.`],
+    [['τι πραγματικά αξίζει στη ζωή μου', 'αξίζω πραγματικά αυτά που έχω καταφέρει'], `Το ερώτημα τι πραγματικά αξίζει δεν έχει μία σωστή απάντηση για όλους — αξίζει να το εξετάσεις προσωπικά, χωρίς τις προκατασκευασμένες εκδοχές επιτυχίας που μας δίνει η κοινωνία. Η πύλη <strong>@@LABEL@@</strong> προσφέρει διαφορετικά πλαίσια σκέψης για αυτό.`],
+    [['σωστές επιλογές ή απλώς ακολουθώ τους άλλους', 'αξίες μου είναι πραγματικά δικές μου'], `Πολλές από τις επιλογές μας διαμορφώνονται από επιρροές που δεν εξετάσαμε ποτέ συνειδητά — οικογένεια, κοινωνία, φόβος. Το να ρωτάς αν οι αξίες σου είναι πραγματικά δικές σου δεν είναι σημάδι σύγχυσης — είναι σημάδι ωριμότητας που ξεκινά να σκέφτεται ανεξάρτητα. Η πύλη <strong>@@LABEL@@</strong> υποστηρίζει αυτή τη διαδικασία.`],
+    [['σκέφτομαι πιο καθαρά, χωρίς προκαταλήψεις', 'σκέφτομαι πιο ανεξάρτητα'], `Κανείς δεν σκέφτεται εντελώς χωρίς προκαταλήψεις — το ζητούμενο δεν είναι τέλεια αντικειμενικότητα, αλλά η συνήθεια να αμφισβητείς τις δικές σου πρώτες αντιδράσεις πριν τις εμπιστευτείς πλήρως. Η πύλη <strong>@@LABEL@@</strong> προσφέρει εργαλεία ακριβώς γι' αυτό.`],
+    [['σύγχυση για το τι πιστεύω'], `Η σύγχυση για τις πεποιθήσεις σου δεν είναι αδυναμία — είναι συχνά σημάδι πως εξελίσσεσαι, αφήνοντας πίσω παλιές βεβαιότητες χωρίς να έχεις ακόμα διαμορφώσει νέες. Αυτό το ενδιάμεσο στάδιο, αν και άβολο, είναι φυσικό μέρος της ωρίμανσης. Η πύλη <strong>@@LABEL@@</strong> σε συνοδεύει σε αυτό.`],
+    [['γιατί υπάρχει αδικία στον κόσμο'], `Το ερώτημα της αδικίας απασχολεί την ανθρωπότητα εδώ και χιλιετίες, χωρίς οριστική απάντηση — αλλά η αναζήτησή του, ειλικρινά, μας κάνει πιο ευαίσθητους, πιο δίκαιους ανθρώπους, ανεξάρτητα από το αν βρούμε την τελική απάντηση. Η πύλη <strong>@@LABEL@@</strong> προσφέρει σκέψεις πάνω σε αυτό.`],
+    [['αφήνω πράγματα που δεν μπορώ να ελέγξω', 'δέχομαι όσα δεν μπορώ να αλλάξω'], `Η ενέργεια που ξοδεύουμε παλεύοντας με πράγματα εκτός ελέγχου μας είναι ενέργεια που θα μπορούσε να πάει σε αυτό που πραγματικά μπορούμε να επηρεάσουμε. Δεν είναι παραίτηση — είναι στρατηγική ανακατανομή δύναμης. Η πύλη <strong>@@LABEL@@</strong> έχει σκέψεις που βοηθούν σε αυτή τη διάκριση.`],
+    [['σκέφτομαι με μεγαλύτερη διαύγεια πριν αποφασίσω', 'διαύγεια, χωρίς αυταπάτες'], `Η διαύγεια δεν έρχεται από περισσότερη πληροφορία, αλλά από απόσταση — λίγος χρόνος, μια αναπνοή, πριν αποφασίσεις, συχνά αποκαλύπτει πράγματα που η βιασύνη έκρυβε. Η πύλη <strong>@@LABEL@@</strong> προσφέρει τέτοιες σκέψεις.`],
+    [['κριτική των άλλων', 'σύγκριση του εαυτού μου με τους άλλους', 'γνώμη των άλλων'], `Η ευαισθησία στην κριτική και τη σύγκριση είναι βαθιά ανθρώπινη — συνδεδεμένη με την ανάγκη μας να ανήκουμε. Αυτό δεν σημαίνει πως πρέπει να την αφήνεις να καθορίζει τις επιλογές σου. Η πύλη <strong>@@LABEL@@</strong> έχει σκέψεις που βοηθούν να χτίσεις εσωτερικότερη πηγή αξίας.`],
+    [['στόχους που δεν είναι πραγματικά δικοί μου', 'ζω τη ζωή μου ή τη ζωή που περίμεναν'], `Πολλοί ανακαλύπτουν, μετά από χρόνια προσπάθειας, πως κυνηγούσαν έναν στόχο που δεν ήταν ποτέ πραγματικά δικός τους. Αυτή η ανακάλυψη, αν και επώδυνη, είναι πολύτιμη — σου δίνει την ευκαιρία να ξαναρωτήσεις τι θέλεις πραγματικά εσύ. Η πύλη <strong>@@LABEL@@</strong> βοηθά σε αυτή την αναζήτηση.`],
+    [['τι σημαίνει πραγματικά η ελευθερία', 'τι πραγματικά σημαίνει να είσαι ελεύθερος'], `Η ελευθερία δεν είναι απουσία δεσμεύσεων — είναι η ικανότητα να επιλέγεις συνειδητά τις δεσμεύσεις σου, αντί να σε παρασύρουν άλλοι ή οι συνθήκες. Η πύλη <strong>@@LABEL@@</strong> εξερευνά αυτή την ιδέα βαθύτερα.`],
+    [['μαθαίνω από τις αποτυχίες μου χωρίς αυτομαστίγωμα'], `Υπάρχει διαφορά ανάμεσα στην υγιή αναστοχασμό ενός λάθους και την τιμωρητική αυτοκριτική που δεν οδηγεί πουθενά. Η πρώτη ρωτά «τι μαθαίνω;» — η δεύτερη απλώς επαναλαμβάνει «είμαι ανεπαρκής». Η πύλη <strong>@@LABEL@@</strong> βοηθά να καλλιεργήσεις την πρώτη.`],
+    [['παίρνω αποφάσεις χωρίς φόβο μετάνοιας'], `Ο φόβος της μετάνοιας συχνά μας παραλύει περισσότερο απ' όσο θα μας πλήγωνε η ίδια η μετάνοια. Καμία απόφαση δεν είναι εγγυημένα τέλεια — η ωριμότητα είναι να αποφασίζεις με τα στοιχεία που έχεις τώρα, όχι με μια αδύνατη βεβαιότητα. Η πύλη <strong>@@LABEL@@</strong> προσφέρει σκέψεις πάνω σε αυτό.`],
+    [['δεν νιώθω ποτέ αρκετά ικανοποιημένος'], `Η μόνιμη δυσαρέσκεια, ακόμα και μετά από επιτεύγματα, είναι κοινή εμπειρία — συχνά σχετίζεται περισσότερο με το πώς μετράμε την αξία μας παρά με το τι πραγματικά έχουμε καταφέρει. Η πύλη <strong>@@LABEL@@</strong> εξερευνά αυτό το ερώτημα.`],
+    [['κυνηγάω επιτυχία που δεν ξέρω καν αν θέλω'], `Πολλοί κυνηγούν μια εκδοχή επιτυχίας που ποτέ δεν εξέτασαν πραγματικά αν τους ταιριάζει — απλώς την υιοθέτησαν από το περιβάλλον τους. Το να σταματήσεις και να ρωτήσεις «το θέλω εγώ αυτό;» είναι θαρραλέο πρώτο βήμα. Η πύλη <strong>@@LABEL@@</strong> βοηθά σε αυτή την ερώτηση.`],
+    [['σκέφτομαι πιο ανεξάρτητα, χωρίς επιρροές'], `Καμία σκέψη δεν είναι εντελώς απαλλαγμένη από επιρροές — το ζητούμενο είναι να τις αναγνωρίζεις, όχι να τις εξαφανίσεις πλήρως. Η πύλη <strong>@@LABEL@@</strong> βοηθά σε αυτή τη διαδικασία αναγνώρισης.`],
+    [['θάρρος να ζήσω πιο αυθεντικά'], `Η αυθεντική ζωή δεν σημαίνει να κάνεις ό,τι σου κατέβει — σημαίνει να ξέρεις τις αξίες σου αρκετά καλά ώστε οι επιλογές σου να πηγάζουν από αυτές, όχι από φόβο ή ανάγκη έγκρισης. Η πύλη <strong>@@LABEL@@</strong> σε συνοδεύει σε αυτή την πορεία.`],
+    [['χάσει την περιέργειά μου για τη ζωή'], `Η απώλεια περιέργειας είναι συχνά σημάδι εξάντλησης, όχι μόνιμη αλλαγή χαρακτήρα. Μικρές, νέες εμπειρίες —ένα καινούργιο βιβλίο, μια νέα ερώτηση— μπορούν σιγά σιγά να την ξαναζωντανέψουν. Η πύλη <strong>@@LABEL@@</strong> είναι καλό σημείο εκκίνησης.`],
+    [['διαχειριστώ την αβεβαιότητα'], `Η αβεβαιότητα είναι μόνιμο χαρακτηριστικό της ζωής, όχι πρόβλημα προς λύση. Η ειρήνη έρχεται όχι όταν εξαφανίζεται η αβεβαιότητα, αλλά όταν μαθαίνεις να λειτουργείς καλά μέσα σε αυτήν. Η πύλη <strong>@@LABEL@@</strong> προσφέρει σκέψεις πάνω σε αυτό.`],
+    [['απασχολεί τόσο η γνώμη των άλλων'], `Η ευαισθησία στη γνώμη των άλλων είναι βαθιά ανθρώπινη, ριζωμένη στην ανάγκη μας για κοινωνική αποδοχή. Δεν χρειάζεται να την εξαφανίσεις — αρκεί να μην την αφήνεις να είναι ο μοναδικός σου πυξίδα. Η πύλη <strong>@@LABEL@@</strong> βοηθά να χτίσεις εσωτερικότερη πηγή αξίας.`],
+    [['φοβάμαι να ονειρευτώ μεγάλα'], `Ο φόβος των μεγάλων ονείρων συχνά κρύβει φόβο απογοήτευσης — αν δεν ονειρευτείς μεγάλα, δεν μπορείς να αποτύχεις μεγάλα. Αλλά αυτή η προστασία έχει κόστος: μια ζωή μικρότερη απ' όσο θα μπορούσε να είναι. Η πύλη <strong>@@LABEL@@</strong> προσφέρει σκέψεις που ενθαρρύνουν το θάρρος αυτό.`],
+    [['κουράγιο να αλλάξω κατεύθυνση στη ζωή μου'], `Η αλλαγή κατεύθυνσης, ακόμα και όταν είναι σωστή, τρομάζει, γιατί σημαίνει να αφήσεις τη βεβαιότητα του γνώριμου για το άγνωστο. Δεν χρειάζεται να έχεις όλες τις απαντήσεις πριν κάνεις το πρώτο βήμα. Η πύλη <strong>@@LABEL@@</strong> προσφέρει σκέψεις σε αυτή την πορεία.`],
+    [['λιγότερη τελειομανία'], `Η τελειομανία δεν είναι υψηλά πρότυπα — είναι φόβος μεταμφιεσμένος, ο φόβος πως αν κάτι δεν είναι τέλειο, δεν είσαι αρκετός. Η απελευθέρωση από αυτήν ξεκινά συνειδητά, επιτρέποντας στον εαυτό σου κάτι «αρκετά καλό» αντί για τέλειο. Η πύλη <strong>@@LABEL@@</strong> έχει σκέψεις πάνω σε αυτό.`],
+  ],
+  'mystery-relations': [
+    [['χάνω τον εαυτό μου στις σχέσεις'], `Το να χάνεις τον εαυτό σου μέσα σε μια σχέση συχνά ξεκινά από καλή πρόθεση —να προσαρμοστείς, να μην απογοητεύσεις— αλλά με τον καιρό σβήνει τα δικά σου όρια. Η αγάπη δεν χρειάζεται να σε εξαφανίσει για να είναι αληθινή. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα που βοηθούν να ξαναβρείς αυτή την ισορροπία.`],
+    [['σταματήσω να σκέφτομαι συνέχεια'], `Η ασταμάτητη σκέψη, ειδικά για σχέσεις και άλλους ανθρώπους, συχνά κρύβει μια προσπάθεια να ελέγξεις κάτι που στην πραγματικότητα δεν ελέγχεις. Η ηρεμία δεν έρχεται λύνοντας κάθε σκέψη μέχρι το τέλος, αλλά μαθαίνοντας να αφήνεις κάποιες χωρίς απάντηση. Η πύλη <strong>@@LABEL@@</strong> έχει πρακτικές γι' αυτό.`],
+    [['σχέσεις μου με την οικογένεια'], `Οι οικογενειακές σχέσεις κουβαλούν συχνά χρόνια ιστορίας, ρόλους και προσδοκίες που δεν εξετάσαμε ποτέ συνειδητά. Η βελτίωσή τους δεν χρειάζεται να ξεκινά από τους άλλους — μπορεί να ξεκινήσει από το πώς εσύ επιλέγεις να εμφανίζεσαι σε αυτές τις σχέσεις τώρα. Η πύλη <strong>@@LABEL@@</strong> προσφέρει σκέψεις πάνω σε αυτό.`],
+    [['μοναξιά ακόμα και όταν είμαι με κόσμο'], `Η μοναξιά μέσα στο πλήθος δεν αφορά το πόσοι είναι γύρω σου, αλλά το πόσο πραγματικά νιώθεις πως σε βλέπουν. Η θεραπεία δεν είναι περισσότεροι άνθρωποι — είναι βαθύτερη, πιο ειλικρινής σύνδεση με λιγότερους. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα ακριβώς γι' αυτό.`],
+    [['δεν με καταλαβαίνει κανείς', 'δεν με καταλαβαίνουν πραγματικά'], `Το αίσθημα πως κανείς δεν σε καταλαβαίνει είναι βαθιά μοναχικό, και συχνά μεγαλώνει όσο περισσότερο κρατάς τα πραγματικά σου συναισθήματα κλειδωμένα μέσα σου. Η κατανόηση από τους άλλους ξεκινά, παράδοξα, από τη δική σου προθυμία να μοιραστείς πιο ανοιχτά. Η πύλη <strong>@@LABEL@@</strong> έχει σκέψεις γι' αυτό.`],
+    [['λέω όχι χωρίς ενοχές'], `Η δυσκολία να πεις όχι συχνά ριζώνει στον φόβο πως θα χάσεις την αγάπη ή την αποδοχή κάποιου αν δεν συμφωνήσεις. Στην πραγματικότητα, τα υγιή όρια συνήθως ενισχύουν τις σχέσεις μακροπρόθεσμα, όχι τις καταστρέφουν. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα ακριβώς γι' αυτό.`],
+    [['χάνω ενέργεια από ανθρώπους γύρω μου'], `Αν συστηματικά νιώθεις εξαντλημένος μετά από συγκεκριμένες σχέσεις, αυτό είναι πολύτιμη πληροφορία, όχι υπερβολή. Δεν χρειάζεται να διακόψεις αμέσως κάθε τέτοια σχέση — αρκεί να αρχίσεις να παρατηρείς το μοτίβο και να προστατεύεις συνειδητά την ενέργειά σου. Η πύλη <strong>@@LABEL@@</strong> βοηθά σε αυτό.`],
+    [['αλλάξω κάτι στον εαυτό μου αλλά δεν ξέρω πώς'], `Η επιθυμία για αλλαγή χωρίς σαφή κατεύθυνση είναι απόλυτα φυσιολογική αρχή — δεν χρειάζεται να ξέρεις το πλήρες σχέδιο, μόνο το επόμενο μικρό βήμα. Η πύλη <strong>@@LABEL@@</strong> προσφέρει σκέψεις που μπορούν να φωτίσουν τον δρόμο.`],
+    [['χάσει την εμπιστοσύνη μου στους άλλους'], `Η απώλεια εμπιστοσύνης μετά από πληγή είναι φυσικός μηχανισμός προστασίας, όχι ελάττωμα χαρακτήρα. Η επανάκτησή της δεν σημαίνει να ξαναγίνεις αφελής — σημαίνει να μάθεις, σταδιακά, να διακρίνεις ξανά ποιος αξίζει την εμπιστοσύνη σου. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα γι' αυτή τη διαδικασία.`],
+    [['πληγώνω αυτούς που αγαπώ'], `Το να αναγνωρίζεις πως πληγώνεις ανθρώπους που αγαπάς, και να θέλεις να το σταματήσεις, είναι ήδη σημαντικό βήμα ωριμότητας. Συχνά πίσω από αυτό το μοτίβο κρύβεται δικός σου ανεπεξέργαστος πόνος που ξεχειλίζει προς τα έξω. Η πύλη <strong>@@LABEL@@</strong> βοηθά να το κατανοήσεις βαθύτερα.`],
+    [['δεν αξίζω αγάπη'], `Αξίζεις αγάπη — πάνω απ' όλα από τον ίδιο σου τον εαυτό, πριν ακόμα τη ζητήσεις από κάποιον άλλον. Πολλές φορές μαθαίνουμε να αγαπάμε τους άλλους πιο εύκολα απ' όσο μαθαίνουμε να αγαπάμε τον εαυτό μας, και αυτό δημιουργεί ανισορροπία σε κάθε σχέση που χτίζουμε. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα που μπορούν να σε βοηθήσουν να το νιώσεις βαθύτερα, όχι μόνο να το πιστέψεις νοητικά.`],
+    [['εκφράσω τα συναισθήματά μου'], `Η δυσκολία έκφρασης συναισθημάτων συχνά μαθαίνεται νωρίς, σε περιβάλλοντα όπου τα συναισθήματα δεν είχαν ασφαλή χώρο να ειπωθούν. Η εκμάθηση δεν γίνεται μονομιάς — ξεκινά από μικρές, ασφαλείς στιγμές έκφρασης, με έναν άνθρωπο ή ακόμα και σε ένα τετράδιο. Η πύλη <strong>@@LABEL@@</strong> βοηθά σε αυτή την πορεία.`],
+    [['αγαπώ τον εαυτό μου'], `Η αγάπη προς τον εαυτό δεν είναι εγωισμός — είναι το θεμέλιο πάνω στο οποίο χτίζονται όλες οι άλλες υγιείς σχέσεις σου. Ξεκινά όχι από μεγάλες δηλώσεις, αλλά από μικρές, καθημερινές πράξεις καλοσύνης προς τον εαυτό σου. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα ακριβώς γι' αυτό.`],
+    [['άδειος εσωτερικά'], `Η αίσθηση εσωτερικού κενού είναι βαριά εμπειρία, και αξίζει σοβαρή προσοχή — αν επιμένει, μια συζήτηση με ειδικό μπορεί να βοηθήσει πολύ. Πέρα από αυτό, το κενό συχνά γεμίζει σταδιακά, όχι με μια μεγάλη αλλαγή, αλλά με μικρές, αυθεντικές συνδέσεις και νόημα. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα σε αυτή την κατεύθυνση.`],
+    [['ηρεμία μέσα στο χάος'], `Η γαλήνη μέσα σε χαοτικές καταστάσεις δεν σημαίνει να ελέγξεις το χάος γύρω σου, αλλά να χτίσεις μια σταθερή εσωτερική βάση που δεν κλονίζεται εύκολα από αυτό. Η πύλη <strong>@@LABEL@@</strong> προσφέρει σκέψεις πάνω σε αυτό.`],
+    [['παρεξηγούν συνέχεια'], `Οι επαναλαμβανόμενες παρεξηγήσεις μπορεί να υποδεικνύουν κενό στον τρόπο επικοινωνίας —είτε δικό σου είτε των άλλων— που αξίζει να εξεταστεί με περιέργεια, όχι μόνο απογοήτευση. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα που βοηθούν σε αυτό.`],
+    [['χωρισμό ή απώλεια'], `Το πένθος για μια σχέση, είτε τελείωσε με χωρισμό είτε με απώλεια, δεν ακολουθεί χρονοδιάγραμμα. Δώσε στον εαυτό σου τον χρόνο που χρειάζεται, χωρίς να συγκρίνεις τη δική σου διαδικασία με των άλλων. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα που συνοδεύουν αυτή τη διαδικασία.`],
+    [['δίνω και να λαμβάνω αγάπη'], `Πολλοί μαθαίνουν να δίνουν αγάπη πολύ πιο εύκολα απ' όσο μαθαίνουν να τη δέχονται, νιώθοντας άβολα ή ανάξιοι όταν τους προσφέρεται. Και οι δύο κατευθύνσεις —δίνειν και λαμβάνειν— χρειάζονται εξίσου καλλιέργεια. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα γι' αυτή την ισορροπία.`],
+    [['κανείς δεν με ακούει'], `Το αίσθημα πως δεν σε ακούνε είναι από τις πιο μοναχικές εμπειρίες. Μερικές φορές το ζήτημα δεν είναι έλλειψη ενδιαφέροντος από τους άλλους, αλλά ο τρόπος και ο χρόνος που επιλέγουμε να μιλήσουμε. Η πύλη <strong>@@LABEL@@</strong> έχει σκέψεις πάνω σε αυτό.`],
+    [['δείξω τον αληθινό μου εαυτό'], `Ο φόβος να δείξεις τον αληθινό σου εαυτό συνήθως πηγάζει από παλιότερη εμπειρία απόρριψης όταν το δοκίμασες. Η αλήθεια είναι πως οι πιο βαθιές συνδέσεις χτίζονται ακριβώς όταν τολμάς αυτή την έκθεση, σταδιακά, με ανθρώπους που το αξίζουν. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα που ενθαρρύνουν αυτό το βήμα.`],
+    [['εμπιστευτώ ξανά μετά από μια προδοσία'], `Μετά από μια προδοσία, η επανάκτηση εμπιστοσύνης δεν σημαίνει να ξαναγίνεις όπως πριν — σημαίνει να χτίσεις μια νέα, πιο συνειδητή σχέση με την εμπιστοσύνη, πιο προσεκτική αλλά όχι κλειστή. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα σε αυτή την κατεύθυνση.`],
+    [['θέτω όρια χωρίς να νιώθω ενοχές'], `Τα όρια δεν χτίζουν τείχη — χτίζουν σαφήνεια, που τελικά κάνει τις σχέσεις πιο ασφαλείς και για τις δύο πλευρές. Η ενοχή που νιώθεις θέτοντάς τα συχνά ανήκει σε παλιά μηνύματα πως οι ανάγκες σου δεν έχουν σημασία — δεν είναι αλήθεια. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα ακριβώς γι' αυτό.`],
+    [['συγχωρήσω κάποιον που με πλήγωσε'], `Η συγχώρεση δεν είναι δώρο για τον άλλον — είναι απόφαση να μην κουβαλάς άλλο το βάρος του. Δεν σημαίνει πως αυτό που έγινε ήταν εντάξει, και δεν χρειάζεται να ξαναφέρεις τον άνθρωπο στη ζωή σου για να συγχωρήσεις. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα σε αυτή την πορεία.`],
+    [['απομακρύνομαι όταν κάποιος με πλησιάζει'], `Η αυτόματη απόσυρση όταν κάποιος πλησιάζει συναισθηματικά συχνά είναι μαθημένος αμυντικός μηχανισμός, όχι πραγματική έλλειψη ενδιαφέροντος. Η αναγνώριση αυτού του μοτίβου είναι το πρώτο βήμα να το αλλάξεις, σταδιακά. Η πύλη <strong>@@LABEL@@</strong> βοηθά σε αυτή την κατανόηση.`],
+    [['ζήλια που δεν μπορώ να ελέγξω'], `Η ζήλια δεν σε κάνει κακό άνθρωπο — είναι πληροφορία για κάτι που φοβάσαι να χάσεις ή θέλεις για τον εαυτό σου. Το ερώτημα δεν είναι πώς να την εξαφανίσεις, αλλά πώς να την ακούσεις χωρίς να την αφήσεις να καθορίζει τις πράξεις σου. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα πάνω σε αυτό.`],
+    [['μόνος μου χωρίς να νιώθω μοναξιά'], `Υπάρχει σημαντική διαφορά ανάμεσα στη μοναξιά και την επιλεγμένη μοναχικότητα — η δεύτερη μπορεί να είναι πηγή αναζωογόνησης αντί για πόνο. Η ικανότητα να είσαι καλά με τον εαυτό σου χτίζεται σταδιακά. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα γι' αυτό.`],
+    [['γαλήνη μέσα από τον θόρυβο'], `Η εξωτερική ησυχία δεν είναι προϋπόθεση για εσωτερική γαλήνη — η δεύτερη μπορεί να καλλιεργηθεί ακόμα και μέσα στον θόρυβο, με σταθερή, εσωτερική πρακτική. Η πύλη <strong>@@LABEL@@</strong> προσφέρει κείμενα πάνω σε αυτό.`],
+    [['πω τι πραγματικά νιώθω στους ανθρώπους που αγαπώ'], `Η δυσκολία να εκφράσεις συναισθήματα σε αγαπημένα πρόσωπα συχνά πηγάζει από φόβο πως θα τους βαρύνεις ή θα αλλάξει η σχέση. Η αλήθεια είναι πως η ειλικρινής έκφραση, ακόμα κι αν είναι δύσκολη, συνήθως βαθαίνει τη σχέση αντί να την απειλεί. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα ενθάρρυνσης σε αυτό.`],
+    [['φροντίζω τους άλλους αλλά ξεχνάω τον εαυτό μου'], `Η φροντίδα των άλλων σε βάρος του εαυτού σου δεν είναι βιώσιμη μακροπρόθεσμα — δεν μπορείς να δίνεις συνεχώς από ένα κενό δοχείο. Η φροντίδα του εαυτού σου δεν είναι εγωισμός, είναι προϋπόθεση για να συνεχίσεις να φροντίζεις τους άλλους. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα γι' αυτή την ισορροπία.`],
+    [['λάθος» ανθρώπους', 'τραβιέμαι πάντα από τους ίδιους'], `Το επαναλαμβανόμενο μοτίβο έλξης προς ανθρώπους που τελικά σε πληγώνουν συχνά έχει ρίζες σε πρότυπα σχέσεων που έμαθες νωρίς στη ζωή σου, χωρίς να το συνειδητοποιείς. Η αναγνώριση του μοτίβου, με συμπόνια προς τον εαυτό σου, είναι το πρώτο βήμα να το σπάσεις. Η πύλη <strong>@@LABEL@@</strong> βοηθά σε αυτή την κατανόηση.`],
+    [['δύσκολη σχέση με γονιό'], `Οι σχέσεις με γονείς είναι από τις πιο σύνθετες, γιατί κουβαλούν χρόνια ιστορίας και προσδοκιών και από τις δύο πλευρές. Δεν χρειάζεται να τις «λύσεις» τέλεια — αρκεί να βρεις τον τρόπο που εσύ μπορείς να συμμετέχεις σε αυτές με λιγότερο πόνο. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα σε αυτή την κατεύθυνση.`],
+    [['πληγωμένος από κάτι που μου είπε κάποιος κοντινός'], `Τα λόγια από κοντινούς ανθρώπους πονούν περισσότερο ακριβώς επειδή τους εμπιστευόμαστε. Ο πόνος σου είναι έγκυρος, ανεξάρτητα από το αν το εννοούσαν ή όχι. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα που βοηθούν να το επεξεργαστείς.`],
+    [['χαίρομαι για την επιτυχία των άλλων χωρίς πικρία'], `Η πικρία μπροστά στην επιτυχία των άλλων συνήθως δεν αφορά αυτούς — αφορά δικές σου ανεκπλήρωτες επιθυμίες. Η αναγνώριση αυτού, χωρίς αυτοκριτική, ανοίγει τον δρόμο για γνήσια χαρά για τους άλλους, με τον καιρό. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα πάνω σε αυτό.`],
+    [['ειρήνη με το παρελθόν μου'], `Η ειρήνη με το παρελθόν δεν σημαίνει πως όλα όσα συνέβησαν ήταν εντάξει — σημαίνει πως αποφασίζεις να μη σε καθορίζουν πλέον απόλυτα. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα σε αυτή την πορεία.`],
+    [['ενοχή όταν βάζω τον εαυτό μου πρώτο'], `Η ενοχή για την αυτοφροντίδα συχνά μαθαίνεται σε περιβάλλοντα όπου η φροντίδα των άλλων θεωρούνταν πάντα προτεραιότητα. Το να βάζεις τον εαυτό σου πρώτο, μερικές φορές, δεν είναι εγωισμός — είναι επιβίωση. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα γι' αυτό.`],
+    [['δεχτώ αγάπη όταν μου προσφέρεται'], `Η δυσκολία να δεχτείς αγάπη, ακόμα κι όταν προσφέρεται ειλικρινά, συχνά σχετίζεται με βαθιά πεποίθηση πως δεν την αξίζεις. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα που βοηθούν να χτίσεις αυτή την αίσθηση αξίας.`],
+    [['ίδια λάθη σε κάθε μου σχέση'], `Τα επαναλαμβανόμενα λάθη σε σχέσεις συχνά δεν είναι τυχαία — υπάρχει ένα κοινό στοιχείο, συνήθως δικό σου, που επαναλαμβάνεται σε κάθε νέα σχέση. Η αναγνώρισή του, χωρίς σκληρή αυτοκριτική, είναι το κλειδί. Η πύλη <strong>@@LABEL@@</strong> βοηθά σε αυτό.`],
+    [['επικοινωνώ χωρίς να φοβάμαι τη σύγκρουση'], `Ο φόβος της σύγκρουσης συχνά οδηγεί σε σιωπή που, μακροπρόθεσμα, βλάπτει τη σχέση περισσότερο από μια υγιή, ειλικρινή διαφωνία. Η επικοινωνία δεν χρειάζεται να είναι τέλεια για να είναι αποτελεσματική. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα γι' αυτό.`],
+    [['χάσει την επαφή με παλιούς φίλους'], `Η φυσική εξέλιξη των φιλιών με τον καιρό δεν σημαίνει αποτυχία — αλλά αν η απόσταση σε λυπεί, ένα απλό μήνυμα επανασύνδεσης συχνά είναι πιο εύκολο απ' όσο φαντάζεσαι. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα γι' αυτό.`],
+    [['δείξω ευαλωτότητα χωρίς να νιώθω εκτεθειμένος'], `Η ευαλωτότητα μοιάζει επικίνδυνη, αλλά είναι συχνά η πύλη προς τις πιο βαθιές συνδέσεις. Δεν χρειάζεται να την τολμήσεις με όλους — αρκεί να τη δοκιμάσεις πρώτα με ανθρώπους που έχουν ήδη αποδείξει πως αξίζουν την εμπιστοσύνη σου. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα γι' αυτό.`],
+    [['νιώθω άβολα όταν με επαινούν'], `Η δυσκολία να δεχτείς έπαινο, χωρίς να τον απορρίψεις αμέσως, συχνά συνδέεται με χαμηλή αίσθηση αξίας. Η απλή απάντηση «ευχαριστώ», χωρίς επεξηγήσεις, είναι μικρή αλλά σημαντική άσκηση. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα σε αυτή την κατεύθυνση.`],
+    [['φόβο της εγκατάλειψης'], `Ο φόβος εγκατάλειψης συχνά έχει ρίζες σε πρώιμες εμπειρίες, και μπορεί να οδηγεί είτε σε υπερβολική προσκόλληση είτε σε προληπτική απόσυρση. Η αναγνώρισή του είναι πρώτο βήμα προς πιο ασφαλείς σχέσεις. Η πύλη <strong>@@LABEL@@</strong> βοηθά σε αυτό.`],
+    [['δείξω στοργή χωρίς να νιώθω αμήχανα'], `Η αμηχανία στην έκφραση στοργής συχνά μαθαίνεται σε περιβάλλοντα όπου η φυσική έκφραση αγάπης δεν ήταν συνηθισμένη. Μικρές, σταδιακές χειρονομίες μπορούν να χτίσουν άνεση με τον καιρό. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα γι' αυτό.`],
+    [['φοβάμαι τη δέσμευση'], `Ο φόβος δέσμευσης συχνά δεν αφορά τον συγκεκριμένο άνθρωπο, αλλά τον φόβο απώλειας ελευθερίας ή προηγούμενο πόνο από παλιότερη σχέση. Η κατανόησή του, χωρίς κρίση, βοηθά να διακρίνεις τι πραγματικά θέλεις. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα σε αυτή την κατεύθυνση.`],
+    [['συγχωρώ τον εαυτό μου για παλιά λάθη σε σχέσεις'], `Η αυτοσυγχώρεση για παλιά λάθη σε σχέσεις δεν σημαίνει πως δεν έχουν σημασία — σημαίνει πως αναγνωρίζεις την ανθρωπιά σου, μαθαίνεις, και επιτρέπεις στον εαυτό σου να προχωρήσει χωρίς να κουβαλά ατελείωτο βάρος. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα σε αυτή την πορεία.`],
+    [['ξαναχτίσω μια σχέση που έχει ραγίσει'], `Η ανοικοδόμηση μιας ραγισμένης σχέσης χρειάζεται χρόνο, ειλικρίνεια, και προθυμία και από τις δύο πλευρές — δεν συμβαίνει με μια συζήτηση. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα που βοηθούν σε αυτή τη διαδικασία.`],
+    [['απομονώνομαι όταν πονάω'], `Η απομόνωση σε στιγμές πόνου είναι φυσική αντίδραση προστασίας, αλλά μακροπρόθεσμα συχνά βαθαίνει τον πόνο αντί να τον ανακουφίζει. Η σταδιακή επαναφορά, έστω σε έναν έμπιστο άνθρωπο, βοηθά. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα σε αυτό.`],
+    [['ισορροπία ανάμεσα στη δική μου ζωή και τη φροντίδα των άλλων'], `Η ισορροπία ανάμεσα στη φροντίδα των άλλων και τη δική σου ζωή δεν βρίσκεται μία φορά και μένει σταθερή — χρειάζεται συνεχή, ήπια αναπροσαρμογή, ανάλογα με την περίοδο. Η πύλη <strong>@@LABEL@@</strong> προσφέρει σκέψεις πάνω σε αυτό.`],
+    [['ευγνωμοσύνη στους ανθρώπους που με αγαπούν'], `Η δυσκολία να εκφράσεις ευγνωμοσύνη σε ανθρώπους που σε αγαπούν μπορεί να κρύβει φόβο ευαλωτότητας. Μια απλή, ειλικρινής φράση «σε ευχαριστώ που είσαι εδώ» έχει μεγαλύτερη δύναμη απ' όσο φαντάζεσαι. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα γι' αυτό.`],
+    [['χτίσει τείχη γύρω από την καρδιά'], `Τα τείχη που χτίζουμε γύρω από την καρδιά μας συνήθως χτίστηκαν για καλό λόγο, κάποτε, για να μας προστατέψουν. Το ερώτημα τώρα είναι αν εξακολουθούν να εξυπηρετούν, ή αν έχουν γίνει φυλακή. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα σε αυτή την εξερεύνηση.`],
+    [['διαχειρίζομαι τη σύγκρουση χωρίς να απομακρύνομαι'], `Η απόσυρση σε μια σύγκρουση είναι κοινός αμυντικός μηχανισμός, αλλά συχνά αφήνει τα πραγματικά ζητήματα άλυτα. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα που βοηθούν να μείνεις παρών μέσα στη δυσκολία, χωρίς να τη διαιωνίζεις.`],
+    [['απιστία'], `Η ανάρρωση από απιστία, είτε ως θύμα είτε ως αυτός που την προκάλεσε, είναι μακρά και σύνθετη διαδικασία, χωρίς γρήγορη λύση. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα που συνοδεύουν αυτή την πορεία με σεβασμό.`],
+    [['φοβάμαι να μείνω μόνος'], `Ο φόβος της μοναξιάς μπορεί να οδηγεί σε σχέσεις που δεν σε υπηρετούν πραγματικά, μόνο επειδή είναι καλύτερες από το τίποτα. Η ικανότητα να είσαι καλά μόνος σου είναι θεμέλιο για κάθε υγιή σχέση μετά. Η πύλη <strong>@@LABEL@@</strong> βοηθά σε αυτό.`],
+    [['όρια με απαιτητικά μέλη της οικογένειάς'], `Τα όρια με απαιτητικά μέλη της οικογένειας είναι από τα πιο δύσκολα να τεθούν, ακριβώς επειδή η ιστορία και η ενοχή είναι βαθιές. Είναι, όμως, εξίσου απαραίτητα με τα όρια σε κάθε άλλη σχέση. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα σε αυτή την κατεύθυνση.`],
+  ],
+  'photos-daily': [
+    [['κούραση που δεν φεύγει παρόλο που κοιμάμαι', 'εξάντληση που δεν φεύγει με τον ύπνο'], `Κούραση που δεν φεύγει με τον ύπνο αξίζει προσοχή — μπορεί να σχετίζεται με την ποιότητα (όχι μόνο την ποσότητα) του ύπνου, με διατροφή, ή με βασικές ελλείψεις που ελέγχονται εύκολα με μια εξέταση αίματος. Η πύλη <strong>@@LABEL@@</strong> έχει πρακτικά κείμενα πάνω σε αυτό.`],
+    [['πρόβλημα με τον ύπνο μου', 'κοιμάμαι αρκετά καλά τα τελευταία χρόνια'], `Τα προβλήματα ύπνου σπάνια λύνονται με ένα μόνο κόλπο — συνήθως χρειάζονται μικρές αλλαγές σε πολλά σημεία: φως, ώρες, οθόνες, άγχος. Η πύλη <strong>@@LABEL@@</strong> έχει πρακτικά, τεκμηριωμένα κείμενα ακριβώς γι' αυτό.`],
+    [['διαχειριστώ τα χρήματά μου'], `Το άγχος γύρω από τα χρήματα επηρεάζει βαθιά τη συνολική μας ηρεμία, συχνά περισσότερο απ' όσο αναγνωρίζουμε. Η οργάνωση, έστω βασική, μειώνει το άγχος περισσότερο απ' όσο η αποφυγή. Η πύλη <strong>@@LABEL@@</strong> έχει σκέψεις πάνω στην καθημερινή ισορροπία.`],
+    [['άγχος για το μέλλον και τις αλλαγές', 'ανασφάλεια για το μέλλον μου'], `Το άγχος για το άγνωστο μέλλον είναι από τις πιο κοινές ανθρώπινες εμπειρίες — ο νους προσπαθεί να ελέγξει κάτι που εγγενώς δεν μπορεί να προβλεφθεί πλήρως. Η εστίαση στο σήμερα, στο επόμενο εφικτό βήμα, ανακουφίζει περισσότερο από την προσπάθεια να προβλέψεις τα πάντα. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα γι' αυτό.`],
+    [['ανησυχώ συνέχεια για ό,τι μπορεί να συμβεί'], `Η υπερβολική ανησυχία είναι συχνά αποτυχημένη προσπάθεια να ελέγξουμε το αβέβαιο μέσω της σκέψης — ο νους πιστεύει πως αν ανησυχήσει αρκετά, θα προλάβει το κακό. Σπάνια συμβαίνει αυτό· απλώς κουράζει το παρόν για κάτι που ίσως ποτέ δεν έρθει. Η πύλη <strong>@@LABEL@@</strong> έχει πρακτικές γι' αυτό.`],
+    [['τρέχω πάντα χωρίς να φτάνω πουθενά'], `Η αίσθηση πως τρέχεις χωρίς προορισμό συχνά σημαίνει πως οι δραστηριότητές σου δεν είναι συνδεδεμένες με σαφή προτεραιότητα. Λίγα λεπτά αναστοχασμού για το τι πραγματικά έχει σημασία μπορούν να αλλάξουν πολλά. Η πύλη <strong>@@LABEL@@</strong> προσφέρει σκέψεις πάνω σε αυτό.`],
+    [['δεν έχω χρόνο για τον εαυτό μου'], `Η έλλειψη χρόνου για τον εαυτό σου σχεδόν πάντα είναι θέμα προτεραιότητας, όχι κυριολεκτικής έλλειψης χρόνου — βρίσκουμε χρόνο για ό,τι πραγματικά βάζουμε ψηλά. Ακόμα και δέκα λεπτά τη μέρα, σταθερά, κάνουν διαφορά. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα ενθάρρυνσης σε αυτό.`],
+    [['σταματήσω κακές συνήθειες'], `Οι συνήθειες δεν αλλάζουν με απλή θέληση — χρειάζονται κατανόηση του τι τις πυροδοτεί και σταδιακή αντικατάσταση, όχι απότομη απαγόρευση. Η πύλη <strong>@@LABEL@@</strong> έχει πρακτικά κείμενα πάνω σε αυτό.`],
+    [['ισορροπία ανάμεσα σε δουλειά και ξεκούραση', 'ισορροπία ανάμεσα σε δουλειά και ζωή'], `Η ισορροπία δουλειάς-ζωής δεν βρίσκεται μία φορά και μένει σταθερή — χρειάζεται συνεχή, μικρή αναπροσαρμογή. Δεν χρειάζεται τέλεια ισορροπία κάθε μέρα, μόνο συνολικά, με τον καιρό. Η πύλη <strong>@@LABEL@@</strong> προσφέρει σκέψεις πάνω σε αυτό.`],
+    [['σήματα κόπωσης που αγνοώ'], `Το σώμα στέλνει σήματα κόπωσης πολύ πριν φτάσουμε σε πλήρη εξάντληση, αλλά μαθαίνουμε να τα αγνοούμε μέσα στη βιασύνη της καθημερινότητας. Η προσοχή σε μικρά σήματα προλαβαίνει μεγαλύτερα προβλήματα. Η πύλη <strong>@@LABEL@@</strong> έχει πρακτικά κείμενα γι' αυτό.`],
+    [['υγιεινή σχέση με το φαγητό', 'καλύτερες καθημερινές συνήθειες φαγητού', 'λαχταρώ ζάχαρη όταν αγχώνομαι'], `Η σχέση μας με το φαγητό συχνά αντανακλά τη σχέση μας με τα συναισθήματά μας γενικότερα — το φαγητό γίνεται εύκολη διέξοδος όταν δεν έχουμε άλλους τρόπους να καταπραΰνουμε το άγχος. Η κατανόηση αυτού, χωρίς κρίση, είναι το πρώτο βήμα. Η πύλη <strong>@@LABEL@@</strong> έχει τεκμηριωμένα κείμενα πάνω σε αυτό.`],
+    [['αναβάλλω συνέχεια πράγματα', 'αναβάλλω συνέχεια τη φροντίδα του εαυτού μου'], `Η αναβλητικότητα σπάνια αφορά τεμπελιά — συχνότερα αφορά φόβο, υπερβολή στο μέγεθος του έργου στο μυαλό μας, ή έλλειψη σαφούς πρώτου βήματος. Ένα πολύ μικρό, εφικτό πρώτο βήμα σπάει συχνά το μπλοκάρισμα. Η πύλη <strong>@@LABEL@@</strong> έχει πρακτικές σκέψεις πάνω σε αυτό.`],
+    [['χτίσω καλύτερες καθημερινές συνήθειες'], `Οι διαρκείς συνήθειες χτίζονται με μικρά, σταθερά βήματα, όχι με δραματικές αλλαγές που εξαντλούνται γρήγορα. Η συνέπεια σε κάτι μικρό νικά την τελειομανία σε κάτι μεγάλο. Η πύλη <strong>@@LABEL@@</strong> έχει πρακτικά κείμενα πάνω σε αυτό.`],
+    [['κινητοποιηθώ όταν νιώθω αδρανής'], `Η αδράνεια συχνά δεν λύνεται περιμένοντας κίνητρο να έρθει — το κίνητρο συχνά έρχεται ΜΕΤΑ την πρώτη μικρή κίνηση, όχι πριν από αυτήν. Η πύλη <strong>@@LABEL@@</strong> έχει σκέψεις πάνω σε αυτό.`],
+    [['φροντίζω τον εαυτό μου χωρίς τύψεις'], `Η ενοχή για την αυτοφροντίδα είναι κοινή, ειδικά σε ανθρώπους που έμαθαν να βάζουν πάντα τους άλλους πρώτα. Η φροντίδα του εαυτού σου δεν είναι πολυτέλεια — είναι προϋπόθεση για να έχεις κάτι να προσφέρεις στους άλλους μακροπρόθεσμα. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα ενθάρρυνσης σε αυτό.`],
+    [['ενέργεια που είχε παλιά'], `Η απώλεια ενέργειας μπορεί να έχει πολλές αιτίες — ύπνο, διατροφή, στρες, ακόμα και έλλειψη νοήματος στην καθημερινότητα. Αξίζει να το εξετάσεις ολιστικά, όχι μόνο σωματικά. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα πάνω σε αυτό.`],
+    [['οργανώσω καλύτερα τη μέρα μου', 'διαχειριστώ καλύτερα τον χρόνο μου'], `Η καλή οργάνωση της μέρας δεν αφορά τόσο τα εργαλεία όσο τη σαφήνεια προτεραιοτήτων — τι πραγματικά χρειάζεται να γίνει σήμερα, και τι μπορεί να περιμένει. Η πύλη <strong>@@LABEL@@</strong> έχει πρακτικά κείμενα γι' αυτό.`],
+    [['ραντεβού μου με τον γιατρό', 'αναβάλλω τη φροντίδα της υγείας μου', 'εξετάσεις υγείας μου'], `Η αναβολή ιατρικών εξετάσεων συχνά δεν αφορά αδιαφορία, αλλά φόβο — του αγνώστου, μιας πιθανής διάγνωσης. Το να το αντιμετωπίσεις είναι πράξη φροντίδας προς τον εαυτό σου, όχι κάτι που πρέπει να φοβάσαι. Η πύλη <strong>@@LABEL@@</strong> έχει ενθαρρυντικά κείμενα πάνω σε αυτό.`],
+    [['ασκούμαι ξανά', 'υγιή σχέση με την άσκηση'], `Το κίνητρο για άσκηση συχνά δεν έρχεται πριν, αλλά μετά τις πρώτες φορές — το σώμα το συνηθίζει και αρχίζει να το ζητά. Η αρχή δεν χρειάζεται να είναι εντυπωσιακή, μόνο σταθερή. Η πύλη <strong>@@LABEL@@</strong> έχει πρακτικά κείμενα γι' αυτό.`],
+    [['εικόνα του σώματός μου'], `Η σχέση με την εικόνα του σώματος επηρεάζεται βαθιά από συγκρίσεις με επεξεργασμένες, μη ρεαλιστικές εικόνες που βλέπουμε καθημερινά. Η φροντίδα του σώματος με σεβασμό, όχι τιμωρία, είναι πιο βιώσιμος δρόμος. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα γι' αυτό.`],
+    [['καθημερινότητά μου έχει γίνει μονότονη', 'ζωή μου έχει χάσει τη ζωντάνια'], `Η μονοτονία συχνά δεν λύνεται με μεγάλες αλλαγές, αλλά με μικρές διακοπές στη ρουτίνα — μια νέα διαδρομή, μια νέα δραστηριότητα, μια μικρή έκπληξη στη μέρα σου. Η πύλη <strong>@@LABEL@@</strong> έχει σκέψεις πάνω σε αυτό.`],
+    [['ενοχή όταν ξεκουράζομαι'], `Η ενοχή για την ξεκούραση συχνά προέρχεται από την πεποίθηση πως η αξία μας εξαρτάται από τη συνεχή παραγωγικότητα. Η ξεκούραση δεν είναι απραξία — είναι απαραίτητο μέρος της παραγωγικότητας μακροπρόθεσμα. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα γι' αυτό.`],
+    [['λίστα υποχρεώσεων'], `Όταν η ζωή νιώθει σαν ατέλειωτη λίστα, βοηθά να ξεχωρίσεις τι πραγματικά πρέπει να γίνει σήμερα από ό,τι απλώς προστέθηκε στη λίστα από άγχος. Η πύλη <strong>@@LABEL@@</strong> έχει πρακτικά κείμενα γι' αυτό.`],
+    [['όχι σε δουλειά'], `Η ενοχή όταν λες όχι σε επιπλέον δουλειά συχνά σχετίζεται με φόβο πως θα φανείς λιγότερο αφοσιωμένος. Τα υγιή όρια στη δουλειά, όμως, συνήθως ενισχύουν την ποιότητα και τη βιωσιμότητα, όχι το αντίθετο. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα γι' αυτό.`],
+    [['όρεξη για πράγματα που παλιά μου άρεσαν'], `Η απώλεια ενδιαφέροντος για αγαπημένες δραστηριότητες αξίζει προσοχή — μπορεί να είναι κόπωση, μπορεί να είναι κάτι βαθύτερο. Αν επιμένει, μια συζήτηση με ειδικό βοηθά. Η πύλη <strong>@@LABEL@@</strong> έχει επίσης κείμενα ενθάρρυνσης.`],
+    [['μειώσω τον χρόνο μου στην οθόνη'], `Η υπερβολική χρήση οθόνης συχνά είναι τρόπος αποφυγής δυσάρεστων συναισθημάτων, όχι απλή συνήθεια. Η μείωσή της γίνεται πιο εύκολη όταν αντικαθίσταται με κάτι, όχι όταν απλώς αφαιρείται. Η πύλη <strong>@@LABEL@@</strong> έχει πρακτικά κείμενα γι' αυτό.`],
+    [['παραμελώ τον ύπνο μου'], `Η θυσία ύπνου για να «προλάβεις» περισσότερα συνήθως έχει το αντίθετο αποτέλεσμα — η κόπωση μειώνει την απόδοση την επόμενη μέρα περισσότερο απ' όσο κερδίζεις σε επιπλέον ώρες. Η πύλη <strong>@@LABEL@@</strong> έχει τεκμηριωμένα κείμενα πάνω σε αυτό.`],
+    [['σκοπό στη ζωή μου', 'χρειάζομαι βοήθεια αλλά δεν ξέρω πού'], `Το να αναγνωρίζεις πως χρειάζεσαι βοήθεια, ακόμα κι αν δεν ξέρεις ακόμα από πού να ξεκινήσεις, είναι ήδη σημαντικό, θαρραλέο βήμα. Η πύλη <strong>@@LABEL@@</strong> είναι καλό σημείο εκκίνησης.`],
+    [['άγχος και υπερφόρτωση στην καθημερινότητα'], `Η καθημερινή υπερφόρτωση δεν λύνεται προσπαθώντας να κάνεις περισσότερα πιο γρήγορα — λύνεται συχνά αφαιρώντας, ξεκαθαρίζοντας τι πραγματικά χρειάζεται να γίνει σήμερα. Η πύλη <strong>@@LABEL@@</strong> έχει πρακτικά κείμενα γι' αυτό.`],
+    [['Ανησυχώ συνέχεια για ό,τι μπορεί να συμβεί'], `Η υπερβολική ανησυχία είναι συχνά αποτυχημένη προσπάθεια να ελέγξουμε το αβέβαιο μέσω της σκέψης. Σπάνια προλαβαίνει κάτι· απλώς κουράζει το παρόν για κάτι που ίσως ποτέ δεν έρθει. Η πύλη <strong>@@LABEL@@</strong> έχει πρακτικές γι' αυτό.`],
+    [['Αναβάλλω συνέχεια πράγματα που ξέρω ότι πρέπει να κάνω'], `Η αναβλητικότητα σπάνια αφορά τεμπελιά — συχνότερα αφορά φόβο ή έλλειψη σαφούς πρώτου βήματος. Ένα πολύ μικρό, εφικτό πρώτο βήμα σπάει συχνά το μπλοκάρισμα. Η πύλη <strong>@@LABEL@@</strong> έχει πρακτικές σκέψεις πάνω σε αυτό.`],
+    [['χτίσω πιο υγιεινές καθημερινές συνήθειες φαγητού'], `Οι διατροφικές συνήθειες αλλάζουν πιο βιώσιμα με μικρές, σταδιακές προσαρμογές παρά με δραστικές, απότομες αλλαγές που εξαντλούνται γρήγορα. Η πύλη <strong>@@LABEL@@</strong> έχει τεκμηριωμένα κείμενα πάνω σε αυτό.`],
+    [['κίνητρο να φροντίσω καλύτερα το σώμα μου', 'κίνητρο να φτιάξω καλύτερες συνήθειες φαγητού', 'κίνητρο να φροντίσω καλύτερα τον εαυτό μου φέτος'], `Το κίνητρο σπάνια έρχεται πριν την πρώτη κίνηση — συνήθως έρχεται μετά, όταν το σώμα αρχίζει να νιώθει τη διαφορά. Δεν χρειάζεται μεγάλη αποφασιστικότητα, μόνο ένα μικρό, εφικτό πρώτο βήμα σήμερα. Η πύλη <strong>@@LABEL@@</strong> έχει πρακτικά κείμενα γι' αυτό.`],
+    [['ξαναβρώ την ενέργεια που είχα παλιά'], `Η απώλεια ενέργειας έχει συχνά πολλαπλές αιτίες μαζί —ύπνος, διατροφή, στρες, έλλειψη κίνησης— και σπάνια λύνεται με ένα μόνο κόλπο. Η πύλη <strong>@@LABEL@@</strong> έχει ολιστικά κείμενα πάνω σε αυτό.`],
+  ],
+  'wisdom2-science': [
+    [['πώς λειτουργεί ο νους'], `Η κατανόηση του πώς λειτουργεί ο νους —γιατί αγχωνόμαστε, γιατί θυμόμαστε, πώς σχηματίζονται οι συνήθειες— δεν είναι απλώς ακαδημαϊκό ενδιαφέρον, είναι πρακτικό εργαλείο για μια πιο ήρεμη ζωή. Η πύλη <strong>@@LABEL@@</strong> εξηγεί αυτά τα θέματα με σαφήνεια, βασισμένη σε πραγματική επιστήμη.`],
+    [['γιατί υπάρχει πόνος στον κόσμο'], `Το ερώτημα του πόνου απασχολεί φιλοσόφους και θεολόγους εδώ και χιλιετίες, χωρίς οριστική απάντηση. Αυτό που ξέρουμε είναι πως ο τρόπος που αντιμετωπίζουμε τον πόνο —τον δικό μας και των άλλων— διαμορφώνει βαθιά τον χαρακτήρα μας. Η πύλη <strong>@@LABEL@@</strong> προσφέρει σκέψεις πάνω σε αυτό, από πολλές οπτικές.`],
+    [['ξεπεράσω μια δύσκολη περίοδο'], `Οι δύσκολες περίοδοι, όσο αβάσταχτες κι αν νιώθουν τη στιγμή που τις ζούμε, σχεδόν πάντα περνούν, με τον καιρό και τη σωστή στήριξη. Δεν χρειάζεται να ξέρεις πώς θα βγεις από αυτήν σήμερα — αρκεί το επόμενο μικρό βήμα. Η πύλη <strong>@@LABEL@@</strong> προσφέρει δύναμη και ελπίδα γι' αυτό ακριβώς.`],
+    [['βελτιώσω τη μνήμη και τη συγκέντρωσή μου'], `Η μνήμη και η συγκέντρωση δεν είναι σταθερά χαρίσματα — είναι δεξιότητες που επηρεάζονται από ύπνο, στρες, διατροφή, και εξάσκηση, και μπορούν να βελτιωθούν με συγκεκριμένες, τεκμηριωμένες πρακτικές. Η πύλη <strong>@@LABEL@@</strong> έχει επιστημονικά κείμενα ακριβώς γι' αυτό.`],
+    [['νιώθω πιο δυνατός'], `Η δύναμη δεν είναι απουσία αδυναμίας — είναι η ικανότητα να συνεχίζεις παρ' όλα αυτά. Χτίζεται σταδιακά, μέσα από μικρές αποδείξεις πως αντέχεις περισσότερο απ' όσο νόμιζες. Η πύλη <strong>@@LABEL@@</strong> προσφέρει ενδυνάμωση σε αυτή την πορεία.`],
+    [['η ζωή με έχει αδικήσει'], `Το αίσθημα αδικίας από τη ζωή είναι βαθιά, έγκυρη εμπειρία, και δεν χρειάζεται να το ξεπεράσεις γρήγορα ή να το δικαιολογήσεις. Ταυτόχρονα, η ελπίδα και το αίσθημα αδικίας μπορούν να συνυπάρχουν — δεν είναι υποχρεωτικά αντίθετα. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα που τιμούν και τα δύο.`],
+    [['κάτι να με εμπνεύσει ξανά'], `Η έμπνευση συχνά δεν «έρχεται» περιμένοντας — ξυπνά μέσα από νέα ερεθίσματα, νέες ιδέες, νέες ιστορίες ανθρώπινης δύναμης. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα φτιαγμένα ακριβώς γι' αυτό τον σκοπό.`],
+    [['δεν έχω σκοπό'], `Η αίσθηση απουσίας σκοπού δεν σημαίνει πως δεν υπάρχει σκοπός για σένα — συχνά σημαίνει πως δεν τον έχεις ανακαλύψει ή διατυπώσει ακόμα. Δεν χρειάζεται να είναι μεγαλειώδης· μπορεί να ξεκινήσει μικρός. Η πύλη <strong>@@LABEL@@</strong> βοηθά σε αυτή την αναζήτηση.`],
+    [['χρειάζομαι βοήθεια αλλά δεν ξέρω πού'], `Το να αναγνωρίζεις πως χρειάζεσαι βοήθεια, ακόμα κι αν δεν ξέρεις ακόμα από πού, είναι ήδη θαρραλέο βήμα. Η πύλη <strong>@@LABEL@@</strong> είναι καλό σημείο εκκίνησης, με σκέψεις που μπορούν να φωτίσουν τον δρόμο.`],
+    [['χάσει την ελπίδα μου για το μέλλον', 'αξίζει να ελπίζω ξανά μετά από μια απογοήτευση'], `Η απώλεια ελπίδας μετά από απανωτές δυσκολίες είναι κατανοητή αντίδραση, όχι αδυναμία χαρακτήρα. Η ελπίδα δεν χρειάζεται να επιστρέψει όλη μαζί — μπορεί να ξαναχτιστεί σταδιακά, με μικρές, διαχειρίσιμες αποδείξεις πως τα πράγματα μπορούν να αλλάξουν. Η πύλη <strong>@@LABEL@@</strong> προσφέρει ακριβώς αυτή τη σταδιακή ενδυνάμωση.`],
+    [['κάτι να πιστέψω, μια πυξίδα'], `Η αναζήτηση μιας πυξίδας για τη ζωή —αξίες, πίστη, φιλοσοφία— είναι από τις πιο ουσιαστικές ανθρώπινες αναζητήσεις. Δεν χρειάζεται να τη βρεις έτοιμη· χτίζεται σταδιακά, μέσα από εμπειρία και στοχασμό. Η πύλη <strong>@@LABEL@@</strong> προσφέρει σκέψεις σε αυτή την πορεία.`],
+    [['πώς λειτουργεί ο κόσμος γύρω μου'], `Η κατανόηση του κόσμου γύρω μας —επιστημονικά και φιλοσοφικά— δίνει αίσθηση σταθερότητας μέσα στην αβεβαιότητα. Η πύλη <strong>@@LABEL@@</strong> προσφέρει σαφείς, τεκμηριωμένες εξηγήσεις.`],
+    [['δύναμη να ξεκινήσω κάτι καινούργιο'], `Η αρχή οποιουδήποτε νέου εγχειρήματος είναι το πιο δύσκολο κομμάτι — μετά η ίδια η κίνηση δημιουργεί δική της ορμή. Δεν χρειάζεται να νιώθεις έτοιμος, μόνο πρόθυμος να κάνεις το πρώτο βήμα. Η πύλη <strong>@@LABEL@@</strong> προσφέρει ενδυνάμωση γι' αυτό.`],
+    [['επιστήμη εξηγεί όσα νιώθω μέσα μου', 'επιστήμη εξηγεί το άγχος και τον φόβο', 'επιστήμη εξηγεί τη διάθεση και τα συναισθήματα', 'επιστήμη εξηγεί τη δύναμη της ελπίδας', 'επιστήμη εξηγεί την ανθρώπινη ανθεκτικότητα'], `Η επιστήμη σήμερα εξηγεί με μεγάλη ακρίβεια πολλά από όσα νιώθουμε διαισθητικά εδώ και αιώνες — πώς λειτουργεί το άγχος, η ελπίδα, η ανθεκτικότητα, σε επίπεδο εγκεφάλου και σώματος. Αυτή η γνώση δεν αφαιρεί το μυστήριο της ανθρώπινης εμπειρίας — απλώς τη φωτίζει καλύτερα. Η πύλη <strong>@@LABEL@@</strong> έχει σαφή, τεκμηριωμένα κείμενα ακριβώς γι' αυτό.`],
+    [['ένα θαύμα για να συνεχίσω'], `Δεν χρειάζεται πάντα μεγάλο θαύμα για να συνεχίσεις — μερικές φορές αρκεί μια μικρή, σταθερή απόφαση να κάνεις το επόμενο βήμα, ξανά και ξανά. Η πύλη <strong>@@LABEL@@</strong> προσφέρει δύναμη σε αυτή την καθημερινή επιμονή.`],
+    [['ζωή μου δεν έχει το νόημα που περίμενα'], `Το νόημα που περιμέναμε στα νιάτα μας σπάνια μοιάζει με το νόημα που βρίσκουμε τελικά — και αυτό δεν είναι απαραίτητα απώλεια, μπορεί να είναι ωρίμανση. Η πύλη <strong>@@LABEL@@</strong> εξερευνά αυτή τη μετάβαση με σεβασμό.`],
+    [['συνεχίσω μετά από μια μεγάλη απογοήτευση', 'λόγο να συνεχίσω μετά από μια σειρά αποτυχιών'], `Μετά από επανειλημμένες απογοητεύσεις, το να συνεχίζεις απαιτεί πραγματικό θάρρος, όχι απλή αισιοδοξία. Δεν χρειάζεται να νιώθεις δυνατός για να συνεχίσεις — αρκεί να κάνεις το επόμενο βήμα, ακόμα κι αν το κάνεις χωρίς να πιστεύεις πλήρως σε αυτό ακόμα. Η πύλη <strong>@@LABEL@@</strong> προσφέρει δύναμη σε αυτή την πορεία.`],
+    [['ελπίδα σε μια δύσκολη οικογενειακή κατάσταση'], `Οι δύσκολες οικογενειακές καταστάσεις κουβαλούν ιδιαίτερο βάρος, γιατί αγγίζουν τους ανθρώπους που αγαπάμε βαθύτερα. Η ελπίδα εδώ δεν σημαίνει άρνηση της δυσκολίας, αλλά εμπιστοσύνη πως υπάρχει δρόμος μπροστά, ακόμα κι αν δεν φαίνεται ακόμα. Η πύλη <strong>@@LABEL@@</strong> προσφέρει στήριξη σε αυτό.`],
+    [['χάσει την πίστη μου στους ανθρώπους'], `Η απώλεια πίστης στους ανθρώπους μετά από πληγές είναι φυσιολογική αντίδραση προστασίας. Η επανάκτησή της δεν σημαίνει να ξαναγίνεις αφελής — σημαίνει να μάθεις ξανά να διακρίνεις ποιος αξίζει την εμπιστοσύνη σου. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα σε αυτή την κατεύθυνση.`],
+    [['ελπίδα για το μέλλον της υγείας μου'], `Η αβεβαιότητα για την υγεία είναι από τους πιο βαθιούς φόβους μας. Η ελπίδα εδώ δεν σημαίνει άρνηση των γεγονότων, αλλά εστίαση σε ό,τι μπορείς να ελέγξεις σήμερα, βήμα-βήμα. Η πύλη <strong>@@LABEL@@</strong> προσφέρει στήριξη σε αυτό.`],
+    [['δεν αξίζω τα καλά πράγματα που μου συμβαίνουν'], `Η δυσκολία να δεχτείς καλά πράγματα, σαν να μην τα αξίζεις, συχνά έχει βαθιές ρίζες σε παλιές πεποιθήσεις για την αξία σου. Αξίζεις καλά πράγματα, όχι επειδή τα κέρδισες πλήρως, αλλά επειδή είσαι άνθρωπος. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα σε αυτή την κατεύθυνση.`],
+    [['ξεπεράσω έναν φόβο που με κρατά πίσω'], `Οι φόβοι που μας κρατούν πίσω σπάνια εξαφανίζονται περιμένοντας — αντιμετωπίζονται σταδιακά, με μικρά βήματα έκθεσης, όχι με ένα μεγάλο άλμα. Η πύλη <strong>@@LABEL@@</strong> προσφέρει δύναμη σε αυτή την πορεία.`],
+    [['νόημα μετά από μια μεγάλη αλλαγή στη ζωή μου'], `Οι μεγάλες αλλαγές ζωής —μετακόμιση, νέα δουλειά, νέα οικογενειακή κατάσταση— συχνά αφήνουν προσωρινό κενό νοήματος, μέχρι να χτιστούν νέες ρουτίνες και συνδέσεις. Αυτό το ενδιάμεσο στάδιο είναι φυσιολογικό. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα σε αυτή την πορεία.`],
+    [['απογοητεύσει τον εαυτό μου πολλές φορές'], `Το να έχεις απογοητεύσει τον εαυτό σου δεν σε ορίζει μόνιμα — κάθε νέα μέρα είναι ευκαιρία να ενεργήσεις διαφορετικά. Η αυστηρή αυτοκριτική σπάνια βοηθά· η συμπονετική αλλά ειλικρινής αυτο-αξιολόγηση βοηθά περισσότερο. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα σε αυτή την κατεύθυνση.`],
+    [['συγχωρήσω τον εαυτό μου για ένα λάθος'], `Η αυτοσυγχώρεση δεν σημαίνει πως το λάθος δεν είχε σημασία — σημαίνει πως αναγνωρίζεις την ανθρωπιά σου και επιτρέπεις στον εαυτό σου να προχωρήσει, έχοντας μάθει. Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα σε αυτή την πορεία.`],
+    [['περίοδο μεγάλης αβεβαιότητας'], `Η αβεβαιότητα είναι από τις πιο δύσκολες ανθρώπινες καταστάσεις να αντέξεις, γιατί ο νους λαχταρά σιγουριά. Η ελπίδα εδώ δεν σημαίνει να ξέρεις τι θα συμβεί, αλλά να εμπιστεύεσαι πως θα αντέξεις ό,τι κι αν συμβεί. Η πύλη <strong>@@LABEL@@</strong> προσφέρει στήριξη σε αυτό.`],
+  ],
+  'church': [
+    [['αναπτύξω την πνευματικότητά μου', 'πνευματική ανάπτυξη και εσωτερική ωρίμανση'], `Η πνευματική ανάπτυξη δεν είναι προορισμός που φτάνεις μια φορά — είναι δια βίου πορεία, με ανηφόρες και κατηφόρες. Δεν χρειάζεται μεγάλα βήματα· μικρές, σταθερές πρακτικές —προσευχή, σιωπή, ευγνωμοσύνη— χτίζουν βάθος με τον καιρό. Η πύλη <strong>@@LABEL@@</strong> σε συνοδεύει σε αυτή την πορεία.`],
+    [['βρω πίστη σε κάτι ανώτερο'], `Η αναζήτηση πίστης δεν χρειάζεται να είναι βιαστική ή να έχει άμεση απάντηση. Πολλοί βρίσκουν την πίστη τους σταδιακά, μέσα από μικρές στιγμές σύνδεσης, όχι μέσα από ένα ξαφνικό, αδιαμφισβήτητο σημάδι. Η πύλη <strong>@@LABEL@@</strong> σε καλωσορίζει σε αυτή την αναζήτηση, όποια κι αν είναι η αφετηρία σου.`],
+    [['μιλήσω με τον Θεό, αλλά δεν ξέρω πώς'], `Δεν υπάρχει «σωστός» τρόπος να μιλήσεις στον Θεό — μπορείς να χρησιμοποιήσεις δικά σου λόγια, απλά και ειλικρινή, όπως θα μιλούσες σε κάποιον που σε αγαπά χωρίς όρους. Η πύλη <strong>@@LABEL@@</strong> σε βοηθά να ξεκινήσεις αυτόν τον διάλογο.`],
+    [['ξαναβρώ την πίστη που είχα κάποτε', 'νιώσω ξανά τη σύνδεση με τον Θεό που είχα κάποτε'], `Η πίστη, όπως κάθε σχέση, περνά από στιγμές εγγύτητας και στιγμές απόστασης. Το να θέλεις να την ξαναβρείς είναι ήδη σημάδι πως δεν έχει χαθεί εντελώς — έχει απλώς αποστασιοποιηθεί προσωρινά. Η πύλη <strong>@@LABEL@@</strong> σε βοηθά να ξαναχτίσεις αυτή τη σύνδεση, με τον δικό σου ρυθμό.`],
+    [['προσευχηθώ αλλά δεν ξέρω τι να πω'], `Δεν χρειάζεται τέλεια λόγια για να προσευχηθείς. Μερικές φορές η πιο ειλικρινής προσευχή είναι απλή: «βοήθησέ με». Η πύλη <strong>@@LABEL@@</strong> έχει κείμενα που μπορούν να σε καθοδηγήσουν, αν το χρειάζεσαι.`],
+    [['νιώσω πιο κοντά στον Θεό στην καθημερινότητά μου'], `Η πνευματική σύνδεση δεν χρειάζεται να περιορίζεται σε τελετουργικές στιγμές — μπορεί να ζει και στην καθημερινότητα, σε μια στιγμή ευγνωμοσύνης, σε μια σιωπηλή σκέψη κατά τη διάρκεια της μέρας. Η πύλη <strong>@@LABEL@@</strong> προσφέρει τρόπους να την καλλιεργήσεις εκεί.`],
+    [['παρηγοριά μετά από μια απώλεια αγαπημένου προσώπου'], `Το πένθος για ένα αγαπημένο πρόσωπο δεν έχει χρονοδιάγραμμα, και η πίστη δεν χρειάζεται να «λύσει» τον πόνο — μπορεί απλώς να σταθεί δίπλα σου μέσα σε αυτόν. Η πύλη <strong>@@LABEL@@</strong> προσφέρει έναν χώρο ήρεμης παρηγοριάς.`],
+    [['ανάψω ένα κερί και να ηρεμήσω'], `Το άναμμα ενός κεριού είναι απλή, αλλά βαθιά συμβολική πράξη — μια μικρή πράξη φωτός μέσα στη δυσκολία. Η πύλη <strong>@@LABEL@@</strong> σε προσκαλεί σε αυτή την ήρεμη τελετουργία.`],
+    [['δύναμη μέσα από την πίστη σε μια δύσκολη περίοδο'], `Η πίστη σε δύσκολες περιόδους δεν εξαφανίζει τη δυσκολία, αλλά προσφέρει κάτι να κρατηθείς, μια αίσθηση πως δεν είσαι εντελώς μόνος μέσα σε αυτήν. Η πύλη <strong>@@LABEL@@</strong> προσφέρει αυτή τη στήριξη.`],
+    [['ευχαριστήσω για όσα έχω στη ζωή μου'], `Η ευχαριστία δεν χρειάζεται να περιμένει τέλειες συνθήκες — μπορεί να συνυπάρχει με τη δυσκολία, εστιάζοντας σε ό,τι, έστω μικρό, είναι ακόμα καλό. Η πύλη <strong>@@LABEL@@</strong> σε προσκαλεί σε αυτή την πρακτική.`],
+    [['μάθω να προσεύχομαι πιο ουσιαστικά'], `Η ουσιαστική προσευχή δεν κρίνεται από τα λόγια, αλλά από την ειλικρίνεια. Δεν χρειάζεται τεχνική — χρειάζεται παρουσία, ακόμα κι αν αυτό σημαίνει απλώς να κάτσεις σιωπηλός μπροστά σε ό,τι πιστεύεις. Η πύλη <strong>@@LABEL@@</strong> προσφέρει καθοδήγηση σε αυτό.`],
+    [['λιγότερο μόνος στην πίστη μου'], `Η πίστη είναι πιο εύκολο να κρατηθεί ζωντανή μέσα σε κοινότητα, όχι μόνο μόνος. Η αναζήτηση ανθρώπων που μοιράζονται παρόμοια αναζήτηση μπορεί να κάνει μεγάλη διαφορά. Η πύλη <strong>@@LABEL@@</strong> είναι ένας τέτοιος χώρος.`],
+    [['ζητήσω συγχώρεση για κάτι που έκανα'], `Η αναζήτηση συγχώρεσης, είτε από τον Θεό είτε από τον εαυτό σου, ξεκινά με ειλικρινή αναγνώριση, χωρίς υπερβολική αυστηρότητα ή υποβάθμιση. Η πύλη <strong>@@LABEL@@</strong> προσφέρει έναν χώρο γι' αυτή τη διαδικασία.`],
+    [['γαλήνη μέσα από την προσευχή'], `Η προσευχή, πέρα από τα αιτήματα, μπορεί να είναι κι απλώς χώρος γαλήνης — μια στιγμή σιωπηλής παρουσίας, χωρίς να χρειάζεται να «ζητήσεις» τίποτα συγκεκριμένο. Η πύλη <strong>@@LABEL@@</strong> σε προσκαλεί σε αυτή την ηρεμία.`],
+    [['συνδεθώ ξανά με την εκκλησία μετά από καιρό'], `Η επιστροφή στην εκκλησία μετά από απόσταση δεν χρειάζεται να είναι δραματική — μπορεί να ξεκινήσει με ένα μικρό βήμα, χωρίς πίεση για άμεση πλήρη δέσμευση. Η πύλη <strong>@@LABEL@@</strong> σε καλωσορίζει, όποτε είσαι έτοιμος.`],
+    [['αφιερώσω λίγη ώρα στη σιωπή και στον Θεό'], `Η σιωπηλή παρουσία μπροστά σε ό,τι πιστεύεις είναι από τις πιο βαθιές μορφές πνευματικής πρακτικής, χωρίς να χρειάζεται λόγια. Η πύλη <strong>@@LABEL@@</strong> προσφέρει έναν τέτοιο χώρο.`],
+  ],
+  'daily': [
+    [['άγχος και υπερφόρτωση στην καθημερινότητα'], `Η καθημερινότητα μπορεί να γίνει πιο ελαφριά με μικρά, πρακτικά βήματα, όχι με ολική ανατροπή της ζωής σου. Η πύλη <strong>@@LABEL@@</strong> έχει ακριβώς τέτοια κείμενα.`],
+  ],
+  'relations': [
+    [['Δυσκολεύομαι στις σχέσεις μου με άλλους ανθρώπους'], `Οι σχέσεις είναι ο καθρέφτης μας — μας δείχνουν πού κρατάμε ακόμα πληγές, πού φοβόμαστε, πού χρειαζόμαστε όρια. Η πύλη <strong>@@LABEL@@</strong> σε περιμένει με κείμενα που αγγίζουν ακριβώς αυτό.`],
+  ],
+  'philosophy': [
+    [['νόημα, σκοπό και απαντήσεις στα μεγάλα ερωτήματα'], `Τα μεγάλα ερωτήματα δεν χρειάζεται να λυθούν σήμερα — αξίζει να ζεις μαζί τους, αφήνοντάς τα να σε συνοδεύουν και να εξελίσσονται καθώς εξελίσσεσαι κι εσύ. Η πύλη <strong>@@LABEL@@</strong> προσφέρει σκέψεις σε αυτή την αναζήτηση.`],
+  ],
+  'photos': [
+    [['βελτιώσω την υγεία μου — σώμα και πνεύμα'], `Σώμα και νους λειτουργούν σαν ένα σύστημα που επικοινωνεί συνεχώς. Δεν χρειάζεται τέλεια ρουτίνα, μόνο συνέπεια σε μικρά, εφικτά βήματα. Η πύλη <strong>@@LABEL@@</strong> σε βοηθά να ανθίσεις.`],
+  ],
+  'mystery': [
+    [['γαλήνη, ειρήνη και εσωτερική ηρεμία'], `Η εσωτερική γαλήνη δεν χρειάζεται να «βρεθεί» κάπου έξω — είναι ήδη μέσα σου, κάτω από τον θόρυβο, περιμένοντας λίγο χώρο για να ακουστεί. Η πύλη <strong>@@LABEL@@</strong> σε οδηγεί εκεί, βήμα-βήμα.`],
+  ],
+  'science': [
+    [['κατανοήσω τον κόσμο μέσα από επιστήμη'], `Η επιστημονική κατανόηση του κόσμου και της ανθρώπινης εμπειρίας δεν αφαιρεί το μυστήριο — απλώς το φωτίζει καλύτερα, δίνοντάς σου εργαλεία να κατανοήσεις καλύτερα και τον εαυτό σου. Η πύλη <strong>@@LABEL@@</strong> ανοίγει νέους ορίζοντες.`],
+  ],
+  'wisdom2': [
+    [['πίστη, ελπίδα και πνευματική δύναμη'], `Η ελπίδα είναι από τα πιο ισχυρά ανθρώπινα συναισθήματα — όχι επειδή αγνοεί τη δυσκολία, αλλά επειδή επιλέγει να συνεχίσει παρ' όλα αυτά. Η πύλη <strong>@@LABEL@@</strong> σε ενδυναμώνει.`],
+  ],
+  'wisdom': [
+    [['σοφία και φιλοσοφία για να ζω καλύτερα'], `Η σοφία δεν βρίσκεται έτοιμη — κερδίζεται σιγά σιγά, μέσα από την εμπειρία και την προθυμία να ξανασκεφτείς όσα πίστευες σίγουρα. Η πύλη <strong>@@LABEL@@</strong> σε περιμένει σε αυτή την πορεία.`],
+  ],
+  'wisdom2-science': [
+    [['τον τρόπο που λειτουργεί ο νους'], `Η κατανόηση του πώς λειτουργεί ο νους δίνει πρακτικά εργαλεία για μια πιο ήρεμη ζωή, όχι μόνο ακαδημαϊκή γνώση. Η πύλη <strong>@@LABEL@@</strong> εξηγεί αυτά τα θέματα με σαφήνεια, βασισμένη σε πραγματική επιστήμη.`],
+  ],
+};
+
+
+var INNERLIFE='https://innerlife1111.pages.dev/';
+var LANGS=[['el','Ελληνικά'],['en','English'],['de','Deutsch'],['fr','Français'],['es','Español'],['it','Italiano'],['pt','Português'],['ru','Русский'],['ro','Română'],['pl','Polski'],['nl','Nederlands'],['tr','Türkçe'],['ar','العربية'],['hi','हिन्दी'],['zh','中文'],['ja','日本語']];
+var LANG='el';
+try{LANG=localStorage.getItem('il_lang')||'';}catch(e){}
+if(!LANG){var nl=(navigator.language||'el').slice(0,2).toLowerCase();LANG=LANGS.some(function(l){return l[0]===nl})?nl:(nl==='el'?'el':'en');}
+document.documentElement.lang=LANG;
+var TC={};try{TC=JSON.parse(localStorage.getItem('il_tc_'+LANG)||'{}')}catch(e){TC={}}
+function saveTC(){try{var k=Object.keys(TC);if(k.length>4000){var t={};k.slice(-3000).forEach(function(x){t[x]=TC[x]});TC=t}localStorage.setItem('il_tc_'+LANG,JSON.stringify(TC))}catch(e){}}
+var GR=/[Ͱ-Ͽἀ-῿]/;
+function textNodes(root){var out=[],w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){if(!n.nodeValue.trim()||!GR.test(n.nodeValue))return NodeFilter.FILTER_REJECT;var p=n.parentNode;while(p&&p!==document){if(p.classList&&p.classList.contains('notranslate'))return NodeFilter.FILTER_REJECT;if(p.tagName==='SCRIPT'||p.tagName==='STYLE')return NodeFilter.FILTER_REJECT;p=p.parentNode}return NodeFilter.FILTER_ACCEPT}});while(w.nextNode())out.push(w.currentNode);return out}
+async function callTr(texts){try{var r=await fetch(INNERLIFE+'api/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texts:texts,targetLang:LANG})});if(!r.ok)throw 0;var d=await r.json();if(d&&Array.isArray(d.translations)&&d.translations.length===texts.length)return d.translations}catch(e){}return null}
+async function tr(root){
+  if(LANG==='el'||!root)return;
+  var nodes=textNodes(root),need=[];
+  nodes.forEach(function(n){var k=n.nodeValue.trim();if(TC[k])n.nodeValue=n.nodeValue.replace(k,TC[k]);else if(need.indexOf(k)<0)need.push(k)});
+  if(!need.length)return;
+  var batches=[],cur=[],len=0;
+  need.forEach(function(k){if(cur.length>=90||len+k.length>15000){batches.push(cur);cur=[];len=0}cur.push(k);len+=k.length});if(cur.length)batches.push(cur);
+  var res=await Promise.all(batches.map(callTr));
+  batches.forEach(function(b,i){if(res[i])b.forEach(function(k,j){if(res[i][j]&&res[i][j]!==k)TC[k]=res[i][j]})});
+  saveTC();
+  nodes.forEach(function(n){var k=n.nodeValue.trim();if(TC[k])n.nodeValue=n.nodeValue.replace(k,TC[k])});
+}
+function buildLangSelect(){var s=document.getElementById('lang');s.innerHTML=LANGS.map(function(l){return '<option value="'+l[0]+'"'+(l[0]===LANG?' selected':'')+'>🌐 '+l[1]+'</option>'}).join('');s.onchange=function(){try{localStorage.setItem('il_lang',s.value)}catch(e){}location.reload()}}
+function share(title,text){var url=location.origin+location.pathname;var full=(title?title+'\n\n':'')+(text||'')+'\n\n✦ '+url;if(navigator.share){navigator.share({title:title||document.title,text:full}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(full).then(function(){alert('✓')})}}
+function strip(h){var d=document.createElement('div');d.innerHTML=h;return (d.textContent||'').trim()}
+/* ✏️ Γράψε μου — Christos S Magides — έκδοση 16-11-2026 */
+(function(){
+var L={el:["Γράψε μου","Μήνυμα από","Γεια σας κύριε Χρίστο,"],en:["Write to me","Message from","Hello Mr Christos,"],de:["Schreiben Sie mir","Nachricht von","Guten Tag Herr Christos,"],fr:["Écrivez-moi","Message de","Bonjour M. Christos,"],es:["Escríbame","Mensaje desde","Hola Sr. Christos,"],it:["Scrivimi","Messaggio da","Buongiorno Sig. Christos,"],ru:["Напишите мне","Сообщение из","Здравствуйте, господин Христос!"],ar:["راسلني","رسالة من","مرحباً سيد خريستوس،"],tr:["Bana yazın","Mesaj:","Merhaba Bay Christos,"]};
+function lg(){var l=(document.documentElement.lang||"el").slice(0,2).toLowerCase();return L[l]?l:"en"}
+function paint(){var q=document.querySelectorAll("[data-grapse-mou]");for(var i=0;i<q.length;i++){var t="✏️ "+L[lg()][0];if(q[i].textContent!==t)q[i].textContent=t}}
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("[data-grapse-mou]");if(!a)return;e.preventDefault();var t=L[lg()];
+location.href="mailto:"+["cyp","11111"].join("")+"@"+["gmail","com"].join(".")+"?subject="+encodeURIComponent(t[1]+" "+APP_NAME)+"&body="+encodeURIComponent(t[2]+"\n\n")});
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paint);else paint();
+})();
+
+
+var listScroll=0;
+function gateUrl(d){return INNERLIFE+'?gate='+encodeURIComponent(d)}
+function getAdvice(q){
+  var rules=QUIZ_ADVICE_RULES[q.dest];
+  if(rules){for(var i=0;i<rules.length;i++){var kws=rules[i][0];if(kws.some(function(k){return q.text.indexOf(k)!==-1}))return rules[i][1].split('@@LABEL@@').join(q.label)}}
+  var fb={'photos-daily':'Το σώμα και ο νους δεν είναι δύο ξεχωριστά πράγματα — είναι ένα σύστημα που επικοινωνεί συνεχώς. Η πύλη <strong>'+q.label+'</strong> έχει πρακτικά κείμενα ακριβώς γι\' αυτό.',
+  'mystery-relations':'Οι σχέσεις και η εσωτερική μας γαλήνη είναι στενά συνδεδεμένες. Η πύλη <strong>'+q.label+'</strong> σε περιμένει με κείμενα που αγγίζουν ακριβώς αυτό.',
+  'wisdom-philosophy':'Τα μεγάλα ερωτήματα δεν έχουν μία γρήγορη απάντηση, κι αυτό είναι εντάξει. Η πύλη <strong>'+q.label+'</strong> ανοίγει για σένα με κείμενα φιλοσοφίας και γνώσης.',
+  'wisdom2-science':'Η ελπίδα και η γνώση είναι αχώριστες. Η πύλη <strong>'+q.label+'</strong> σε φωτίζει.',
+  'meditation':'Η εσωτερική γαλήνη είναι ήδη μέσα σου, περιμένοντας λίγο χώρο για να ακουστεί. Η πύλη <strong>'+q.label+'</strong> σε οδηγεί εκεί.',
+  'church':'Η πίστη δεν χρειάζεται να είναι τέλεια για να είναι αληθινή. Η πύλη <strong>'+q.label+'</strong> σε υποδέχεται όπως είσαι.'};
+  return fb[q.dest]||('Η πύλη <strong>'+q.label+'</strong> είναι ο σωστός προορισμός για σένα αυτή τη στιγμή.');
+}
+function showList(restore){
+  var v=document.getElementById('view');
+  document.getElementById('sub').textContent='Ποια είναι η μεγαλύτερη πρόκλησή σου αυτή τη στιγμή;';
+  v.innerHTML=QUIZ_QUESTIONS.map(function(q,i){return '<button class="item" onclick="showQ('+i+')"><span class="n notranslate">'+(i+1)+'</span><span class="e notranslate" style="color:'+q.color+'">'+q.emoji+'</span><span class="t">'+q.text+'</span></button>'}).join('');
+  var m=document.getElementById('main');m.scrollTop=restore?listScroll:0;
+  tr(document.getElementById('sub'));tr(v);
+  if(location.hash)history.replaceState(null,'',location.pathname);
+}
+function showQ(i){
+  var q=QUIZ_QUESTIONS[i];if(!q)return;
+  var m=document.getElementById('main');if(!location.hash)listScroll=m.scrollTop;
+  var v=document.getElementById('view');
+  document.getElementById('sub').textContent='Ερώτηση '+(i+1)+' από '+QUIZ_QUESTIONS.length;
+  v.innerHTML='<div class="card"><div class="q"><span class="notranslate" style="color:'+q.color+'">'+q.emoji+'</span> '+q.text+'</div>'+
+    '<div class="txt">'+getAdvice(q)+'</div>'+
+    '<a class="btn gate" href="'+gateUrl(q.dest)+'"><span class="notranslate">'+q.emoji+'</span> Συνέχισε στην πύλη «'+q.label+'» του Innerlife →</a>'+
+    '<div class="row2"><button class="btn soft" onclick="showQ('+((i-1+QUIZ_QUESTIONS.length)%QUIZ_QUESTIONS.length)+')">‹ Προηγούμενη</button><button class="btn soft" onclick="showQ('+((i+1)%QUIZ_QUESTIONS.length)+')">Επόμενη ›</button></div>'+
+    '<button class="btn soft" onclick="shareQ('+i+')">📤 Μοιράσου το</button>'+
+    '<button class="btn" onclick="showList(true)">← Πίσω στη λίστα</button></div>';
+  m.scrollTop=0;
+  history.replaceState(null,'','#q'+(i+1));
+  tr(document.getElementById('sub'));tr(v);
+}
+function shareQ(i){var c=document.querySelector('.card');share(c.querySelector('.q').textContent.trim(),c.querySelector('.txt').textContent.trim())}
+function randomQ(){showQ(Math.floor(Math.random()*QUIZ_QUESTIONS.length))}
+buildLangSelect();tr(document.querySelector('header'));tr(document.querySelector('footer'));
+var h=/^#q(\d+)$/.exec(location.hash);if(h&&QUIZ_QUESTIONS[h[1]-1])showQ(h[1]-1);else showList(false);
+
+</script>
+<script src="https://cdn.jsdelivr.net/gh/Christos1354/ypografi@main/ypografi.js" defer></script>
+</body>
+</html>
